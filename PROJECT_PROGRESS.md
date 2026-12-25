@@ -1,0 +1,242 @@
+# Unique Printers — Project Progress & AI Handoff Checklist
+
+> **Purpose:** Single source of truth tracking what is DONE, what is IN PROGRESS, and what to DO NEXT.  
+> **If AI tokens expire:** Start a new chat and tell the next AI:  
+> *"Read `PROJECT_PROGRESS.md` and `UNIQUE_PRINTERS_B2B_IMPLEMENTATION_GUIDE.md` first. We are building a B2B quotation-based website for Unique Printers (Next.js + Express + Supabase). Continue from the next unchecked task under 'Next Steps' without redoing completed setup."*
+
+**Last Updated:** 2026-12-25  
+**Current Phase:** Frontend Foundation COMPLETE — Ready for **Design & GSAP Animation Phase** (DO NOT touch `BACKEND/` until frontend design or backend teammate starts).
+
+---
+
+## 1. Quick Context Snapshot (Read This First)
+
+- **Company:** Unique Printers (startup, B2B custom food & packaging box printing)
+- **Model:** **100% B2B Quotation-Based (RFQ) RIGHT NOW** — NO B2C e-commerce checkout yet, NO client login required (Guest RFQ + secret tracking link `/track/[quoteCode]?token=...`). Admin login will use Supabase Auth later.
+- **Reference Brand:** `https://www.surieco.in/` (research only — never copy text/photos/certs)
+- **Team:** 2 developers (`FRONTEND/` = Frontend Lead, `BACKEND/` + Supabase = Backend Lead)
+- **Required Main Navbar Links:** `Home`, `About Us`, `Products`, `Services`, `Infrastructure`, `Certificate`, `Contact` (+ `Quote Cart` link to `/quote`)
+- **8 Exact Product Categories:**
+  1. Food & Sweet Boxes (`food-sweet-boxes`)
+  2. Micro-Flute Boxes (`micro-flute-boxes`)
+  3. Ice Cream Boxes (`ice-cream-boxes`)
+  4. Mono Cartons (`mono-cartons`)
+  5. Paper Bags (`paper-bags`)
+  6. Tag Cards (`tag-cards`)
+  7. Rigid Boxes (`rigid-boxes`)
+  8. Cake Boxes (`cake-boxes`)
+- **Design Status:** **INTENTIONALLY NOT STARTED.** All current pages and components are minimal unstyled semantic HTML placeholders waiting for the user's design instructions.
+- **Animation Library:** **GSAP (`gsap` + `@gsap/react`)** installed and pre-registered for safe React 19 / Next.js SSR usage.
+- **Related Reference Docs in Root Folder:**
+  - `UNIQUE_PRINTERS_PROJECT_BLUEPRINT.md` (initial Surieco deep dive & strategy — contains Mermaid)
+  - `UNIQUE_PRINTERS_B2B_IMPLEMENTATION_GUIDE.md` (clean no-Mermaid B2B guide, RFQ flow, invoicing, DB tables, REST API contract, 2-member plan)
+
+---
+
+## 2. Environment & Exact Installed Frontend Versions
+
+### Local Machine Checked
+- **Node.js:** `v20.19.6`
+- **npm:** `10.8.2`
+- **Git:** `2.46.0.windows.1`
+
+### Important Warnings Caught During Install
+1. `@supabase/supabase-js@2.121.0` (and its subpackages) emitted `EBADENGINE` warnings recommending **`node >= 22.0.0`**. Installation and build both succeeded on `v20.19.6`, **but** upgrading both teammates' machines to Node 22/24/26 LTS is recommended before running Supabase runtime code.
+2. `eslint@9.39.5` printed a deprecation notice (still works cleanly with `eslint-config-next@16.5.3` and passed `npm run lint` with zero errors).
+3. On Windows inside a restricted sandbox, Turbopack may throw `EACCES 127.0.0.1` loopback errors; running `npm run build` / `npm run dev` in a normal terminal works cleanly (verified exit code `0`).
+
+### Exact Installed Versions (`FRONTEND/package.json` & `npm ls --depth=0`)
+
+**Runtime Dependencies:**
+| Package | Exact Installed Version | Purpose |
+| :--- | :--- | :--- |
+| `next` | `16.5.3` | App Router framework, SEO, SSR/SSG |
+| `react` | `19.3.1` | React runtime |
+| `react-dom` | `19.3.1` | React DOM renderer |
+| `gsap` | `3.15.1` | Interactive animations & `ScrollTrigger` |
+| `@gsap/react` | `2.1.2` | React 19-safe `useGSAP()` hook with auto cleanup |
+| `lucide-react` | `1.96.0` | Icon library |
+| `zustand` | `5.1.1` | Persisted Quote Cart state (`localStorage`) |
+| `react-hook-form` | `7.94.0` | RFQ & contact forms |
+| `zod` | `4.6.7` | Form & request validation |
+| `@hookform/resolvers` | `5.9.2` | Connects Zod 4 to React Hook Form |
+| `@supabase/supabase-js` | `2.121.0` | Browser client (anon key only, for future Admin login) |
+| `clsx` | `2.1.1` | Conditional class merging |
+| `tailwind-merge` | `3.7.3` | Conflict-free Tailwind class merging |
+
+**Dev Dependencies:**
+| Package | Exact Installed Version | Purpose |
+| :--- | :--- | :--- |
+| `tailwindcss` | `4.3.5` | Utility-first CSS framework (v4) |
+| `@tailwindcss/postcss` | `4.3.5` | PostCSS plugin for Tailwind v4 |
+| `typescript` | `5.9.3` | Pinned 5.9.x for full Next.js/ESLint ecosystem compatibility |
+| `eslint` | `9.39.5` | Linting |
+| `eslint-config-next` | `16.5.3` | Next.js ESLint rules |
+| `@types/node` | `20.19.43` | Node type definitions |
+| `@types/react` | `19.3.4` | React type definitions |
+| `@types/react-dom` | `19.3.0` | React DOM type definitions |
+
+---
+
+## 3. Current Workspace Structure
+
+```text
+UNIQ PRINTERS/
+├── PROJECT_PROGRESS.md                         (This checklist & handoff file)
+├── UNIQUE_PRINTERS_PROJECT_BLUEPRINT.md        (Initial Surieco research & strategy)
+├── UNIQUE_PRINTERS_B2B_IMPLEMENTATION_GUIDE.md (B2B guide, DB, API, 2-dev plan)
+├── BACKEND/                                    (Empty — ready for Member B Express setup)
+└── FRONTEND/                                   (Scaffolded & build-verified!)
+    ├── .env.example
+    ├── .gitignore
+    ├── eslint.config.mjs
+    ├── next.config.ts
+    ├── package.json
+    ├── package-lock.json
+    ├── postcss.config.mjs
+    ├── tsconfig.json
+    ├── public/
+    │   ├── icons/                              (Empty, ready for SVG icons/logo)
+    │   └── images/                             (Empty, ready for box/factory photos)
+    └── src/
+        ├── app/
+        │   ├── globals.css                     (Tailwind v4 import only — no theme yet)
+        │   ├── layout.tsx                      (Basic Navbar + main + Footer wrapper)
+        │   ├── not-found.tsx                   (Basic 404 placeholder)
+        │   ├── robots.ts                       (Disallows /admin and /track)
+        │   ├── sitemap.ts                      (Static nav + 8 category routes)
+        │   ├── page.tsx                        (Home — placeholder)
+        │   ├── about/page.tsx                  (About Us — placeholder)
+        │   ├── products/
+        │   │   ├── page.tsx                    (All 8 categories list — placeholder)
+        │   │   └── [category]/
+        │   │       ├── page.tsx                (Category page — placeholder)
+        │   │       └── [slug]/page.tsx         (Product Detail page — placeholder)
+        │   ├── services/page.tsx               (Services — placeholder)
+        │   ├── infrastructure/page.tsx         (Infrastructure — placeholder)
+        │   ├── certificate/page.tsx            (Certificate — placeholder)
+        │   ├── contact/page.tsx                (Contact — placeholder)
+        │   ├── quote/page.tsx                  (Quote Cart / RFQ — placeholder)
+        │   └── track/[quoteCode]/page.tsx      (Guest Quote Tracker — placeholder)
+        ├── components/
+        │   ├── animations/GsapScope.tsx        (Client wrapper with useGSAP scope)
+        │   ├── common/                         (Empty — ready for reusable blocks)
+        │   ├── home/                           (Empty — ready for Home sections)
+        │   ├── layout/
+        │   │   ├── Navbar.tsx                  (Minimal unstyled nav links)
+        │   │   └── Footer.tsx                  (Minimal unstyled footer)
+        │   ├── products/                       (Empty — ready for Product cards/filters)
+        │   ├── quote/                          (Empty — ready for Quote Cart & RFQ form)
+        │   └── ui/                             (Empty — ready for buttons/inputs/dialogs)
+        ├── hooks/                              (Empty — ready for custom hooks)
+        ├── lib/
+        │   ├── api/client.ts                   (Typed fetch wrapper for Express API)
+        │   ├── constants/site.ts               (Nav items + 8 exact categories)
+        │   ├── gsap.ts                         (Safe client plugin registration: ScrollTrigger, useGSAP)
+        │   ├── mock/                           (Empty — ready for temp product data)
+        │   ├── schemas/quote.ts                (Zod 4 RFQ + Quote Item schemas)
+        │   ├── supabase/client.ts              (Browser Supabase anon client helper)
+        │   └── utils.ts                        (`cn()` helper + `buildWhatsAppUrl()`)
+        ├── store/
+        │   └── quote-cart-store.ts             (Zustand persisted Quote Cart store)
+        └── types/
+            └── index.ts                        (Shared TypeScript interfaces)
+```
+
+---
+
+## 4. Progress Checklist
+
+### Phase A — Planning & Research
+- [x] Deep-dive research on reference website `surieco.in` (publicly indexed pages)
+- [x] Clarify B2B-only scope (no B2C checkout for now)
+- [x] Document answers for Guest RFQ (no client login), RFQ workflow, and Indian GST billing/invoicing strategy
+- [x] Define exact 8 product categories & 2-member parallel workflow
+- [x] Verify exact compatible npm package versions
+
+### Phase B — Frontend Scaffolding (Completed — NO Design Yet)
+- [x] Create `FRONTEND/package.json` with pinned compatible versions
+- [x] Install all packages (`npm install` succeeded — 381 packages added)
+- [x] Configure `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `.gitignore`, `.env.example`
+- [x] Configure GSAP safely for Next.js 16 + React 19 (`src/lib/gsap.ts` + `src/components/animations/GsapScope.tsx`)
+- [x] Create shared types (`src/types/index.ts`), constants (`src/lib/constants/site.ts`), Zod 4 schemas (`src/lib/schemas/quote.ts`), API helper (`src/lib/api/client.ts`), Supabase browser client (`src/lib/supabase/client.ts`), utils (`src/lib/utils.ts`), and Zustand Quote Cart store (`src/store/quote-cart-store.ts`)
+- [x] Create unstyled placeholder routes for all required pages:
+  - [x] `/` (`Home`)
+  - [x] `/about` (`About Us`)
+  - [x] `/products`, `/products/[category]`, `/products/[category]/[slug]` (`Products` + 8 categories)
+  - [x] `/services` (`Services`)
+  - [x] `/infrastructure` (`Infrastructure`)
+  - [x] `/certificate` (`Certificate`)
+  - [x] `/contact` (`Contact`)
+  - [x] `/quote` (`Quote Cart / RFQ`)
+  - [x] `/track/[quoteCode]` (`Guest Quote Tracker`)
+  - [x] `sitemap.ts`, `robots.ts`, `not-found.tsx`
+- [x] Verify `npm run typecheck` -> **PASSED (0 errors)**
+- [x] Verify `npm run lint` -> **PASSED (0 errors)**
+- [x] Verify `npm run build` -> **PASSED (compiled & generated 12/12 static pages + dynamic routes cleanly)**
+
+### Phase C — Frontend Design & UI (NEXT — Awaiting User Instructions)
+- [ ] Confirm brand assets from client: logo (SVG/PNG), brand color palette, fonts, box/factory photos, actual certificates held, phone/WhatsApp/email/address, GSTIN
+- [ ] *(Optional)* Upgrade local Node.js to `v22+` / LTS so `@supabase/supabase-js` engine warning disappears
+- [ ] *(Optional)* Copy `.env.example` -> `.env.local` with real public values
+- [ ] Define Tailwind v4 design tokens (`@theme` colors, typography, spacing, radii) in `src/app/globals.css`
+- [ ] Load chosen Google Fonts via `next/font/google` in `src/app/layout.tsx`
+- [ ] Build reusable UI primitives inside `src/components/ui/` (Button, Input, Select, Card, Badge, Accordion, Dialog/Drawer — or run `npx shadcn@latest init`)
+- [ ] Design & animate `Navbar` (mobile menu drawer + live Quote Cart count badge) + `Footer` + floating WhatsApp button
+- [ ] Create typed mock catalog data in `src/lib/mock/` for all 8 product categories so UI is testable before backend API goes live
+- [ ] Design & build each page with GSAP interactive animations (`useGSAP` + `ScrollTrigger`, mobile-safe & respects `prefers-reduced-motion`):
+  - [ ] **Home** (`/`)
+  - [ ] **About Us** (`/about`)
+  - [ ] **Products** listing (`/products`), category view (`/products/[category]`), and product detail configurator (`/products/[category]/[slug]`) with **Add to Quote Cart**
+  - [ ] **Services** (`/services`)
+  - [ ] **Infrastructure** (`/infrastructure`)
+  - [ ] **Certificate** (`/certificate`)
+  - [ ] **Contact** (`/contact`)
+  - [ ] **Quote Cart & RFQ Form** (`/quote`) with artwork upload UI + design-help toggle
+  - [ ] **Track Quote** (`/track/[quoteCode]`)
+- [ ] Build `/admin` UI pages (`/admin/login`, `/admin`, `/admin/quotes`, `/admin/quotes/[id]`, `/admin/products`, `/admin/settings`)
+
+### Phase D — Backend (`BACKEND/`) & Supabase (Member B)
+- [ ] Initialize `BACKEND/` (Express 5 + TS 5.9 + `@supabase/supabase-js` + Zod 4 + Resend + `@react-pdf/renderer` + Multer + Helmet + CORS + Rate Limit)
+- [ ] Create Supabase project + run SQL schema (`001_schema.sql` — 8 tables from implementation guide) + enable RLS
+- [ ] Create 2 Supabase Storage buckets: `product-images` (public), `quote-documents` (private)
+- [ ] Seed 8 product categories + initial real products from client
+- [ ] Build public REST endpoints (`/api/health`, `/api/categories`, `/api/products`, `/api/uploads/artwork`, `/api/quotes`, `/api/quotes/track/:quoteCode`)
+- [ ] Build protected Admin endpoints + PDF Quotation/Proforma Invoice generator + Resend emails + CSV export
+
+### Phase E — Integration, QA & Launch
+- [ ] Replace frontend mock data with live Express API calls (`apiFetch`)
+- [ ] Add Cloudflare Turnstile widget on `/quote` and `/contact`
+- [ ] Test full Guest RFQ flow: browse -> add 3 items -> upload artwork -> submit -> email arrives -> admin prices -> sends PDF -> client tracks status
+- [ ] Mobile QA (360px–430px Android screens) + image optimization + Core Web Vitals + SEO meta tags
+- [ ] Deploy Frontend (Vercel / Cloudflare Pages) + Backend (Render / Railway / VPS) + configure domain, SSL, CORS, Resend SPF/DKIM
+- [ ] Hand over 5-min Admin walkthrough video + Zoho Invoice / Vyapar billing workflow notes
+
+---
+
+## 5. Useful Commands (`FRONTEND/`)
+
+```powershell
+# Start local dev server
+cd FRONTEND
+npm run dev
+
+# Type check
+npm run typecheck
+
+# Lint check
+npm run lint
+
+# Production build check
+npm run build
+```
+
+---
+
+## 6. Session Log
+| Date | Summary of Work Completed |
+| :--- | :--- |
+| `2026-12-22` | Researched `surieco.in` and wrote `UNIQUE_PRINTERS_PROJECT_BLUEPRINT.md`. |
+| `2026-12-23` | Answered 3 B2B doubts (Guest RFQ, RFQ lifecycle, GST billing), mapped 8 exact categories, verified stack versions, and wrote `UNIQUE_PRINTERS_B2B_IMPLEMENTATION_GUIDE.md` (no Mermaid). |
+| `2026-12-24` | Created `FRONTEND/` config, types, Zustand Quote Cart store, Zod 4 schemas, GSAP SSR-safe setup, and unstyled placeholders for all required pages. Installed 381 npm packages. Passed `typecheck` and `lint`. |
+| `2026-12-25` | Verified clean `next build` (12/12 static routes + dynamic routes, exit code `0`). Created this `PROJECT_PROGRESS.md` handoff checklist. |
