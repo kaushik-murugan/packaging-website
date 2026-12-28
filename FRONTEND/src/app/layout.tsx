@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_CONFIG } from "@/lib/constants/site";
+import { LoadingScreen } from "@/components/animations/LoadingScreen";
+import { OfficialLogoSvg } from "@/components/animations/OfficialLogoSvg";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
@@ -20,6 +22,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <LoadingScreen>
+          <OfficialLogoSvg />
+        </LoadingScreen>
         <Navbar />
         <main>{children}</main>
         <Footer />

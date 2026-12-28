@@ -1,0 +1,345 @@
+/* Full-screen warm ivory intro overlay — un-isolated so logo blends cleanly into #f4f0ea */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  animation: overlayExit 3.65s linear 0s both;
+}
+
+/* Clean warm ivory canvas matching the established brand direction */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #f4f0ea;
+  animation: backdropFadeOut 0.9s cubic-bezier(0.32, 0.04, 0.2, 1) 2.75s both;
+  will-change: opacity;
+}
+
+/* Subtle perspective container creating controlled dimensional depth without distortion */
+.stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(210px, 34vmin, 320px);
+  max-width: calc(100vw - 56px);
+  max-height: calc(100dvh - 72px);
+  aspect-ratio: 636 / 780;
+  perspective: 1200px;
+  mix-blend-mode: multiply;
+  animation: stageLifecycle 3.65s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  will-change: transform, opacity, filter;
+}
+
+/* Inner dimensional rig that gently rotates toward front-facing and settles completely flat */
+.logoFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: 50% 48%;
+  animation: logoDimension 2.85s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  will-change: transform, filter;
+}
+
+.logoSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  user-select: none;
+  pointer-events: none;
+}
+
+.fallbackImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Stage 2A — Peacock emblem progressive dimensional reveal (196 paths grouped as one unit) */
+.regionEmblem {
+  transform-box: fill-box;
+  transform-origin: 50% 56%;
+  animation: revealEmblem 1.32s cubic-bezier(0.26, 0.08, 0.22, 1) 0.14s both;
+}
+
+/* Stage 2B — UNIQ wordmark crisp bottom-to-top masked reveal */
+.regionUniq {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: revealUniq 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
+}
+
+/* Stage 2C — PRINTERS sub-wordmark refined rise and settle */
+.regionPrinters {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: revealPrinters 0.82s cubic-bezier(0.22, 1, 0.36, 1) 1.14s both;
+}
+
+/* Subtle warm-metallic sheen sweeping diagonally once across the formed logo */
+.sheen {
+  position: absolute;
+  inset: -6%;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 16px;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.42) 48%,
+    rgba(244, 240, 234, 0.22) 52%,
+    transparent 66%
+  );
+  background-size: 260% 100%;
+  background-position: 140% 0;
+  mix-blend-mode: soft-light;
+  -webkit-mask-image: radial-gradient(
+    ellipse 62% 62% at 50% 48%,
+    #000 32%,
+    transparent 82%
+  );
+  mask-image: radial-gradient(
+    ellipse 62% 62% at 50% 48%,
+    #000 32%,
+    transparent 82%
+  );
+  animation: sheenSweep 1.25s cubic-bezier(0.32, 0.04, 0.24, 1) 1.28s both;
+}
+
+/* Soft grounded dimensional shadow under the floating logo during reveal, dissolving on settle */
+.groundShadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -10%;
+  height: 9%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(66, 72, 154, 0.14) 0%,
+    rgba(66, 72, 154, 0.05) 45%,
+    transparent 76%
+  );
+  animation: shadowLifecycle 2.75s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  will-change: transform, opacity;
+}
+
+/* ---- Keyframes ---- */
+
+/* Subtle 3D-feeling perspective arrival -> gentle front-facing settle -> crisp flat brand lock */
+@keyframes logoDimension {
+  0% {
+    transform: rotateX(11deg) rotateY(-8deg) translate3d(0, 14px, 0) scale(0.92);
+    filter: drop-shadow(0 18px 24px rgba(56, 52, 92, 0.14))
+      brightness(1.04) contrast(1.04);
+  }
+  48% {
+    transform: rotateX(3deg) rotateY(2deg) translate3d(0, 2px, 0) scale(0.99);
+    filter: drop-shadow(0 12px 18px rgba(56, 52, 92, 0.1))
+      brightness(1.05) contrast(1.06);
+  }
+  74% {
+    transform: rotateX(0.5deg) rotateY(-0.5deg) translate3d(0, -1px, 0) scale(1);
+    filter: drop-shadow(0 6px 12px rgba(56, 52, 92, 0.06))
+      brightness(1.02) contrast(1.02);
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(0deg) translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 0 0 rgba(56, 52, 92, 0)) brightness(1) contrast(1);
+  }
+}
+
+/* Overall stage holds crisp through Stage 3, then smoothly scales & softens into homepage */
+@keyframes stageLifecycle {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(0px);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0) scale(1.09);
+    filter: blur(5px);
+  }
+}
+
+@keyframes revealEmblem {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(-10px, 8px, 0) scale(0.97);
+  }
+  16% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes revealUniq {
+  0% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 14px, 0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes revealPrinters {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 18% 0 18%);
+    transform: translate3d(0, 10px, 0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    opacity: 0;
+    background-position: 140% 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  82% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    background-position: -45% 0;
+  }
+}
+
+@keyframes shadowLifecycle {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.76);
+  }
+  35% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  72% {
+    opacity: 0.65;
+    transform: scaleX(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(0.9);
+  }
+}
+
+@keyframes backdropFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Releases interaction right as the homepage reveal starts at ~2.75s */
+@keyframes overlayExit {
+  0% {
+    pointer-events: auto;
+  }
+  75% {
+    pointer-events: auto;
+  }
+  76% {
+    pointer-events: none;
+  }
+  100% {
+    pointer-events: none;
+  }
+}
+
+/* Reduced motion: minimal static logo appearance, quick gentle fade to homepage */
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    animation: reducedOverlayFade 0.62s ease-out 0s both;
+  }
+
+  .backdrop {
+    animation: none;
+    opacity: 1;
+  }
+
+  .stage,
+  .logoFrame,
+  .regionEmblem,
+  .regionUniq,
+  .regionPrinters {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+
+  .sheen,
+  .groundShadow {
+    display: none;
+  }
+}
+
+@keyframes reducedOverlayFade {
+  0% {
+    opacity: 1;
+    pointer-events: none;
+  }
+  52% {
+    opacity: 1;
+    pointer-events: none;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
