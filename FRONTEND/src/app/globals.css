@@ -1,3 +1,96 @@
 @import "tailwindcss";
 
-/* Design tokens and custom theme styles will be added here later */
+@theme inline {
+  /* Brand Colors (from sample.html) */
+  --color-brand-leaf: #76b82a;
+  --color-brand-cream: #fcf9f2;
+
+  /* Light Theme Tokens (from sample.html) */
+  --color-light-primary: #1d6640;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #27754c;
+  --color-light-on-primary-container: #dcf4e4;
+  --color-light-secondary: #4b6452;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #cbe7d0;
+  --color-light-on-secondary-container: #1e3526;
+  --color-light-tertiary: #662731;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #823d47;
+  --color-light-on-tertiary-container: #ffb2ba;
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+  --color-light-background: #f8faf4;
+  --color-light-on-background: #191c19;
+  --color-light-surface: #f8faf4;
+  --color-light-surface-dim: #d8dbd5;
+  --color-light-surface-bright: #ffffff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f2f4ef;
+  --color-light-surface-container: #ecefe9;
+  --color-light-surface-container-high: #e6e9e3;
+  --color-light-surface-container-highest: #e1e3de;
+  --color-light-on-surface: #191c19;
+  --color-light-surface-variant: #dce5db;
+  --color-light-on-surface-variant: #404942;
+  --color-light-outline: #707971;
+  --color-light-outline-variant: #c0c9bf;
+  --color-light-inverse-surface: #2e312e;
+  --color-light-inverse-on-surface: #eff2ec;
+  --color-light-inverse-primary: #92d5a8;
+
+  /* Fonts (loaded via next/font/google in layout.tsx) */
+  --font-display: var(--font-red-hat-display), "Red Hat Display", sans-serif;
+  --font-headline: var(--font-red-hat-display), "Red Hat Display", sans-serif;
+  --font-title: var(--font-radio-canada-big), "Radio Canada Big", sans-serif;
+  --font-body: var(--font-radio-canada-big), "Radio Canada Big", sans-serif;
+  --font-label: var(--font-radio-canada-big), "Radio Canada Big", sans-serif;
+  --font-mono: var(--font-source-code-pro), "Source Code Pro", monospace;
+
+  /* Typography Scale (from sample.html) */
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 3.875rem;
+  --text-display-lg--letter-spacing: -0.0625rem;
+  --text-display-lg-mobile: 2.25rem;
+  --text-display-lg-mobile--line-height: 2.625rem;
+  --text-display-lg-mobile--letter-spacing: -0.03125rem;
+  --text-headline-lg: 2.25rem;
+  --text-headline-lg--line-height: 2.625rem;
+  --text-headline-lg--letter-spacing: -0.03125rem;
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-md: 1.0625rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.625rem;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.4375rem;
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-mono-sm: 0.75rem;
+  --text-mono-sm--line-height: 1rem;
+  --text-mono-sm--letter-spacing: 0.03125rem;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-light-surface);
+  color: var(--color-light-on-surface);
+  font-family: var(--font-body);
+  overflow-x: clip;
+}

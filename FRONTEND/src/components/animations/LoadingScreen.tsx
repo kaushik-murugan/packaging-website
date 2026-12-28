@@ -12,29 +12,51 @@ interface LoadingScreenProps {
 // direct entry plays it once cleanly.
 let hasCompletedInitialLoad = false;
 
+const NORMAL_HANDOFF_MS = 2650;
 const NORMAL_FALLBACK_TIMEOUT_MS = 4100;
+const REDUCED_MOTION_HANDOFF_MS = 220;
 const REDUCED_MOTION_FALLBACK_TIMEOUT_MS = 950;
+
+export const INTRO_HANDOFF_EVENT = "uniq:intro-handoff";
+
+function emitIntroHandoff() {
+  if (typeof window === "undefined") return;
+  document.documentElement.dataset.introReady = "true";
+  window.dispatchEvent(new CustomEvent(INTRO_HANDOFF_EVENT));
+}
 
 export function LoadingScreen({ children }: LoadingScreenProps) {
   const [isVisible, setIsVisible] = useState(() => !hasCompletedInitialLoad);
 
   useEffect(() => {
-    if (!isVisible) return;
+    if (!isVisible) {
+      emitIntroHandoff();
+      return;
+    }
 
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    const handoffMs = prefersReducedMotion
+      ? REDUCED_MOTION_HANDOFF_MS
+      : NORMAL_HANDOFF_MS;
     const timeoutMs = prefersReducedMotion
       ? REDUCED_MOTION_FALLBACK_TIMEOUT_MS
       : NORMAL_FALLBACK_TIMEOUT_MS;
 
+    const handoffTimer = window.setTimeout(() => {
+      emitIntroHandoff();
+    }, handoffMs);
+
     const fallbackTimer = window.setTimeout(() => {
       hasCompletedInitialLoad = true;
+      emitIntroHandoff();
       setIsVisible(false);
     }, timeoutMs);
 
     return () => {
+      window.clearTimeout(handoffTimer);
       window.clearTimeout(fallbackTimer);
     };
   }, [isVisible]);
@@ -46,6 +68,7 @@ export function LoadingScreen({ children }: LoadingScreenProps) {
   function handleAnimationEnd(event: AnimationEvent<HTMLDivElement>) {
     if (event.target !== event.currentTarget) return;
     hasCompletedInitialLoad = true;
+    emitIntroHandoff();
     setIsVisible(false);
   }
 

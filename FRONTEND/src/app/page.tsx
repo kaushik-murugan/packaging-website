@@ -1,8 +1,5 @@
-// Placeholder for Home page — design & GSAP sections will be added later
+import { HeroSection } from "@/components/home/HeroSection";
+
 export default function HomePage() {
-  return (
-    <section>
-      <h1>Home</h1>
-    </section>
-  );
+  return <HeroSection />;
 }
