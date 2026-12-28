@@ -4,8 +4,8 @@
 > **If AI tokens expire:** Start a new chat and tell the next AI:  
 > *"Read `PROJECT_PROGRESS.md` and `UNIQUE_PRINTERS_B2B_IMPLEMENTATION_GUIDE.md` first. We are building a B2B quotation-based website for Unique Printers (Next.js + Express + Supabase). Continue from the next unchecked task under 'Next Steps' without redoing completed setup."*
 
-**Last Updated:** 2026-12-25  
-**Current Phase:** Frontend Foundation COMPLETE — Ready for **Design & GSAP Animation Phase** (DO NOT touch `BACKEND/` until frontend design or backend teammate starts).
+**Last Updated:** 2026-12-27  
+**Current Phase:** Phase 1 — Dimensional (3D-Feeling) Logo Introduction & Homepage Reveal **Implemented & Build-Verified** (Live Browser Visual QA pending Chrome remote debugging; DO NOT start Phase 2 or touch `BACKEND/` yet).
 
 ---
 
@@ -119,7 +119,11 @@ UNIQ PRINTERS/
         │   ├── quote/page.tsx                  (Quote Cart / RFQ — placeholder)
         │   └── track/[quoteCode]/page.tsx      (Guest Quote Tracker — placeholder)
         ├── components/
-        │   ├── animations/GsapScope.tsx        (Client wrapper with useGSAP scope)
+        │   ├── animations/
+        │   │   ├── GsapScope.tsx               (Client wrapper with useGSAP scope)
+        │   │   ├── LoadingScreen.tsx           (Phase 1 lightweight client intro overlay)
+        │   │   ├── LoadingScreen.module.css    (Phase 1 4-stage dimensional logo reveal & reduced-motion)
+        │   │   └── OfficialLogoSvg.tsx         (Phase 1 Server Component grouping official logo SVG)
         │   ├── common/                         (Empty — ready for reusable blocks)
         │   ├── home/                           (Empty — ready for Home sections)
         │   ├── layout/
@@ -175,8 +179,9 @@ UNIQ PRINTERS/
 - [x] Verify `npm run lint` -> **PASSED (0 errors)**
 - [x] Verify `npm run build` -> **PASSED (compiled & generated 12/12 static pages + dynamic routes cleanly)**
 
-### Phase C — Frontend Design & UI (NEXT — Awaiting User Instructions)
-- [ ] Confirm brand assets from client: logo (SVG/PNG), brand color palette, fonts, box/factory photos, actual certificates held, phone/WhatsApp/email/address, GSTIN
+### Phase C — Frontend Design & UI (IN PROGRESS)
+- [x] **Phase 1 — Dimensional Logo Introduction & Homepage Reveal** (Refined on branch `kaushik` — uses verified `FRONTEND/public/images/brand/uniq-printers-logo.svg` (`90,619` B, 311 paths; **note:** `uniq-printers-logo.png` is no longer on disk). Server Component `OfficialLogoSvg.tsx` skips `#FEFEFE` path `0` in memory, adds `viewBox="220 260 636 780"`, and groups artwork into 3 non-overlapping `<g>` bands (`emblem`, `UNIQ`, `PRINTERS`). CSS 3D perspective + grouped clip reveals + subtle metallic sheen sweep + ground shadow + seamless homepage reveal (`~3.65 s`), `prefers-reduced-motion` static logo fade (`0.62 s`), obsolete `peacockSwirlData.ts` deleted. Verified via `typecheck`, `lint`, `build`, and SSR/asset probe. *Live visual browser QA pending Chrome remote debugging.*)
+- [ ] Confirm remaining brand assets from client: brand color palette confirmation, fonts, box/factory photos, actual certificates held, phone/WhatsApp/email/address, GSTIN *(Official logo verified at `FRONTEND/public/images/brand/uniq-printers-logo.png` — reserved for navbar/footer, untouched)*
 - [ ] *(Optional)* Upgrade local Node.js to `v22+` / LTS so `@supabase/supabase-js` engine warning disappears
 - [ ] *(Optional)* Copy `.env.example` -> `.env.local` with real public values
 - [ ] Define Tailwind v4 design tokens (`@theme` colors, typography, spacing, radii) in `src/app/globals.css`
@@ -240,3 +245,6 @@ npm run build
 | `2026-12-23` | Answered 3 B2B doubts (Guest RFQ, RFQ lifecycle, GST billing), mapped 8 exact categories, verified stack versions, and wrote `UNIQUE_PRINTERS_B2B_IMPLEMENTATION_GUIDE.md` (no Mermaid). |
 | `2026-12-24` | Created `FRONTEND/` config, types, Zustand Quote Cart store, Zod 4 schemas, GSAP SSR-safe setup, and unstyled placeholders for all required pages. Installed 381 npm packages. Passed `typecheck` and `lint`. |
 | `2026-12-25` | Verified clean `next build` (12/12 static routes + dynamic routes, exit code `0`). Created this `PROJECT_PROGRESS.md` handoff checklist. |
+| `2026-12-26` | **Phase 1 (`kaushik`):** Implemented modular premium loading screen (`peacockSwirlData.ts`, `LoadingScreen.module.css`, `LoadingScreen.tsx`) and integrated into `FRONTEND/src/app/layout.tsx`. Solid `#F4F0EA` background with custom 3-ribbon abstract peacock-feather swirl (`#4D2B66`, `#1F5F8B`, `#4E7348`), SVG mask stroke-dashoffset draw-on with alternating over-under crossings, ~2.75s total sequence, responsive `clamp()` sizing, and `prefers-reduced-motion` support. Official logo untouched and excluded from loader. Passed `npm run typecheck`, `npm run lint`, `npm run build` (12/12 static + dynamic routes), SVG geometry audit, and SSR route/asset probe (all HTTP `200`, zero stderr errors). Live browser visual QA blocked (`chrome_devtools` could not find `DevToolsActivePort`). Updated `KAUSHIK_PROGRESS.md` and `PROJECT_PROGRESS.md`. |
+| `2026-12-26` | **Phase 1 Refinement (`kaushik`):** Upgraded existing loader components (no duplicates) to the approved **5-stage Signature Brand Loading Animation (~`4.02 s`)**: official `uniq-printers-logo.png` intro (`1080×1350`, `4:5`, `next/image` `preload` + `fetchPriority="high"`, `mix-blend-mode: multiply` over `#F4F0EA`) → ribbons emerging from measured logo wing tips (`2.7/2.2/3.5 px` alignment) while logo dissolves → braided intermediate abstract swirl (centered at `(180.1, 180.0)`) → outward per-ribbon swirl expansion past screen edges → radial `@property --uniq-reveal-hole` + opacity fallback homepage reveal. Reduced-motion shows quick static logo fade (`0.56 s`). Passed `npm run typecheck`, `npm run lint`, `npm run build` (12/12 static + dynamic routes), bitmap/geometry audits, and SSR/preload/`_next/image` probe (all HTTP `200`, zero stderr). Live browser visual QA still blocked (`DevToolsActivePort` missing). Updated `KAUSHIK_PROGRESS.md` and `PROJECT_PROGRESS.md`. |
+| `2026-12-27` | **Phase 1 Final Refinement (`kaushik`):** Implemented dimensional (3D-feeling) logo introduction & homepage reveal (`~3.65 s`) using verified `uniq-printers-logo.svg` (`90,619` B, 311 paths; `uniq-printers-logo.png` absent on disk / `404`). Added Server Component `OfficialLogoSvg.tsx` (in-memory `#FEFEFE` path `0` removal, `viewBox="220 260 636 780"`, 3 non-overlapping groups: `emblem`, `UNIQ`, `PRINTERS`), refactored `LoadingScreen.tsx` to accept `children`, updated `LoadingScreen.module.css` (CSS perspective, grouped reveals, diagonal metallic sheen, ambient ground shadow, smooth fade reveal, `prefers-reduced-motion` static fade `0.62 s`), updated `layout.tsx`, and removed obsolete `peacockSwirlData.ts`. Passed `npm run typecheck`, `npm run lint`, `npm run build` (12/12 static + dynamic routes), and SSR/asset probe (zero stderr). Live browser visual QA blocked (`DevToolsActivePort` missing). Updated `KAUSHIK_PROGRESS.md` and `PROJECT_PROGRESS.md`. |
