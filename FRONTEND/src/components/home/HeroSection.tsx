@@ -65,24 +65,24 @@ export function HeroSection() {
         { opacity: 1, duration: 0.65, ease: "power2.out" },
         0
       )
-        // 2. Peacock botanical watermark blooms in from bottom-right
+        // 2. Transparent peacock watermark blooms smoothly behind the boxes
         .fromTo(
           ".hero-peacock-bg",
           {
             opacity: 0,
-            scale: 0.93,
-            y: 24,
-            clipPath: "inset(10% 0% 0% 22%)",
+            scale: 0.92,
+            y: 22,
+            clipPath: "inset(14% 0% 0% 18%)",
           },
           {
             opacity: 1,
             scale: 1,
             y: 0,
             clipPath: "inset(0% 0% 0% 0%)",
-            duration: 1.35,
+            duration: 1.3,
             ease: "power2.out",
           },
-          0.08
+          0.1
         )
         // 3. Headline, copy, and CTAs fade up with subtle stagger
         .fromTo(
@@ -101,9 +101,9 @@ export function HeroSection() {
 
       // Calm ambient sway for the peacock watermark after initial bloom
       gsap.to(".hero-peacock-img", {
-        y: -5,
-        rotation: 0.55,
-        transformOrigin: "65% 85%",
+        y: -4,
+        rotation: 0.6,
+        transformOrigin: "45% 88%",
         duration: 4.8,
         delay: 1.4,
         yoyo: true,
@@ -118,39 +118,24 @@ export function HeroSection() {
     <section
       id="home"
       ref={heroRef}
-      className="relative overflow-hidden bg-brand-cream text-light-on-surface pt-10 pb-14 sm:pt-14 sm:pb-16 lg:pt-20 lg:pb-24 lg:min-h-[calc(100svh-116px)] flex items-center"
+      className="relative overflow-hidden bg-brand-cream text-light-on-surface pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-20 lg:pb-28 lg:min-h-[calc(100svh-116px)] flex items-center"
     >
       <div
         className={`hero-fade-shell relative w-full ${
           introReady ? "" : "opacity-0"
         }`}
       >
-        {/* Botanical Watercolor Peacock Watermark (Animated Initial Bloom + Subtle Sway) */}
-        <div
-          aria-hidden="true"
-          className="hero-peacock-bg pointer-events-none select-none absolute -bottom-10 sm:-bottom-14 lg:-inset-y-6 right-0 w-[125%] sm:w-[95%] lg:w-[78%] h-[340px] sm:h-[440px] lg:h-[calc(100%+48px)] overflow-hidden opacity-0"
-        >
-          <Image
-            src="/images/common/hero-peacock-bg.jpg"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 78vw"
-            className="hero-peacock-img object-contain object-right-bottom opacity-35 mix-blend-multiply"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Copy & CTAs */}
-          <div className="lg:col-span-6 flex flex-col gap-5 sm:gap-6 text-left">
-            <h1 className="hero-copy-item opacity-0 font-headline text-[34px] leading-[40px] sm:text-[46px] sm:leading-[52px] lg:text-[56px] lg:leading-[62px] font-bold tracking-[-0.75px] lg:tracking-[-1px] text-light-on-surface text-balance">
+          <div className="lg:col-span-6 flex flex-col gap-5 sm:gap-6 text-left relative z-20">
+            <h1 className="hero-copy-item opacity-0 font-headline text-[34px] leading-[40px] sm:text-[46px] sm:leading-[52px] lg:text-[52px] lg:leading-[58px] xl:text-[56px] xl:leading-[62px] font-bold tracking-[-0.75px] lg:tracking-[-1px] text-light-on-surface text-balance">
               {HOME_CONTENT.hero.headlinePrefix}{" "}
               <span className="text-light-primary">
                 {HOME_CONTENT.hero.headlineHighlight}
               </span>
             </h1>
 
-            <p className="hero-copy-item opacity-0 font-body text-[15px] leading-[24px] sm:text-[16.5px] sm:leading-[26px] lg:text-[17px] lg:leading-[26px] text-light-on-surface-variant max-w-[530px] text-pretty">
+            <p className="hero-copy-item opacity-0 font-body text-[15px] leading-[24px] sm:text-[16.5px] sm:leading-[26px] lg:text-[17px] lg:leading-[26px] text-light-on-surface-variant max-w-[540px] text-pretty">
               {HOME_CONTENT.hero.descriptionSegments.map((seg, idx) =>
                 seg.bold ? (
                   <strong
@@ -186,17 +171,35 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Transparent Floating Packaging Showcase (Zero Box Background!) */}
+          {/* Right Packaging Showcase with Transparent Peacock Locked Behind It */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="hero-showcase-img opacity-0 relative w-full max-w-[440px] sm:max-w-[540px] lg:max-w-[640px]">
-              <Image
-                src="/images/common/hero-boxes-showcase.png"
-                alt={HOME_CONTENT.hero.showcaseImageAlt}
-                width={1310}
-                height={627}
-                priority
-                className="w-full h-auto object-contain drop-shadow-[0_18px_28px_rgba(25,28,25,0.12)]"
-              />
+            <div className="relative w-full max-w-[460px] sm:max-w-[540px] lg:max-w-[580px]">
+              {/* Transparent Watercolor Peacock — anchored behind & beneath the box cluster */}
+              <div
+                aria-hidden="true"
+                className="hero-peacock-bg opacity-0 pointer-events-none select-none absolute -top-[22%] sm:-top-[26%] lg:-top-[30%] -left-[18%] sm:-left-[20%] lg:-left-[22%] w-[108%] sm:w-[112%] lg:w-[114%] z-0"
+              >
+                <Image
+                  src="/images/common/hero-peacock-bg.png"
+                  alt=""
+                  width={924}
+                  height={676}
+                  priority
+                  className="hero-peacock-img w-full h-auto object-contain opacity-50"
+                />
+              </div>
+
+              {/* Transparent Floating Packaging Boxes */}
+              <div className="hero-showcase-img opacity-0 relative z-10 w-full">
+                <Image
+                  src="/images/common/hero-boxes-showcase.png"
+                  alt={HOME_CONTENT.hero.showcaseImageAlt}
+                  width={1310}
+                  height={627}
+                  priority
+                  className="w-full h-auto object-contain drop-shadow-[0_18px_28px_rgba(25,28,25,0.12)]"
+                />
+              </div>
             </div>
           </div>
         </div>
