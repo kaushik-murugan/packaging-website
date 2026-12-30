@@ -1,3 +1,5 @@
+import { ABOUT_IMAGES } from "@/lib/constants/images";
+
 /**
  * Centralized text & copy constants for UNIQ PRINTERS.
  * Grounded directly in the official UNIQ PRINTERS Company Profile PDF.
@@ -136,7 +138,7 @@ export const ABOUT_CONTENT = {
         title: "Print",
         description:
           "Offset and UV printing for brochures, catalogues, flyers, business cards, letterheads, posters, product manuals, calendars, food stickers, and corporate stationery.",
-        imageSrc: "/images/about/step-01-print.jpg",
+        imageSrc: ABOUT_IMAGES.stepPrint,
         imageAlt:
           "Custom offset and UV printed catalogues, brochures, business cards, and sticker label rolls by UNIQ PRINTERS",
         align: "left" as const,
@@ -146,7 +148,7 @@ export const ABOUT_CONTENT = {
         title: "Package",
         description:
           "Custom sweet boxes, cake boxes, food packaging, gift boxes, cosmetic boxes, pharmaceutical cartons, metallic boxes, and agarbatti boxes built to your exact specs.",
-        imageSrc: "/images/about/step-02-package.jpg",
+        imageSrc: ABOUT_IMAGES.stepPackage,
         imageAlt:
           "Matte emerald rigid box, kraft sweet box, and gable-top pastry box crafted by UNIQ PRINTERS",
         align: "right" as const,
@@ -156,7 +158,7 @@ export const ABOUT_CONTENT = {
         title: "Protect",
         description:
           "Durable corrugated and custom-printed retail packaging engineered to keep products safe in transit while elevating every brand presentation.",
-        imageSrc: "/images/about/step-03-protect.jpg",
+        imageSrc: ABOUT_IMAGES.stepProtect,
         imageAlt:
           "Open kraft mailer box with forest green interior and custom botanical tissue wrap",
         align: "left" as const,
@@ -166,7 +168,7 @@ export const ABOUT_CONTENT = {
         title: "Deliver",
         description:
           "Timely, reliable delivery backed by competitive pricing, responsive customer support, and consistent quality assurance across every batch.",
-        imageSrc: "/images/about/step-04-deliver.jpg",
+        imageSrc: ABOUT_IMAGES.stepDeliver,
         imageAlt:
           "Stacked eco-friendly corrugated shipping cartons branded in forest green ready for dispatch",
         align: "right" as const,
@@ -253,4 +255,135 @@ export const COMPANY_CAPABILITIES = {
     "Reliable Customer Service",
     "Consistent Quality Assurance",
   ],
+} as const;
+
+/**
+ * Home Page — Products Preview Section (shown below AboutPreview)
+ */
+export const HOME_PRODUCTS_PREVIEW_CONTENT = {
+  eyebrow: "OUR PACKAGING",
+  headlinePrefix: "Packaging made",
+  headlineHighlight: "for every business.",
+  description:
+    "From bakeries and sweet brands to retail and corporate gifting, explore our range of custom packaging solutions crafted with precision.",
+  clusterImageAlt:
+    "Forest green handle box, botanical cream mono carton, and branded paper carry bag by UNIQ PRINTERS",
+  exploreCardLabel: "Explore category",
+  viewAllLabel: "View all products",
+  viewAllHref: "/products",
+} as const;
+
+/**
+ * Products Page (/products) & reusable Product Detail / Quotation copy
+ */
+export const PRODUCTS_PAGE_CONTENT = {
+  hero: {
+    eyebrow: "OUR PRODUCTS",
+    headlineLines: ["Packaging That Makes", "Your Brand Unforgettable."],
+    highlightLineIndex: 1,
+    description:
+      "Explore our range of custom packaging solutions, crafted to protect your products, elevate your brand, and make every impression count.",
+    primaryCtaLabel: "Request Quote",
+    primaryCtaHref: "#quotation",
+    secondaryCtaLabel: "Browse Categories",
+    secondaryCtaHref: "#catalog",
+    scrollHint: "Scroll to explore catalog",
+  },
+  catalog: {
+    eyebrow: "PRODUCT CATALOG",
+    title: "Packaging solutions built around your brand.",
+    subtitle:
+      "Select a filter to explore our 8 core packaging categories. Every size, material, and print run is made to order.",
+    exploreCtaLabel: "Explore Product",
+    quoteCtaLabel: "Request Quote",
+    madeToOrderNote:
+      "Sizes, materials, printing, and quantities are made to order based on your project enquiry.",
+  },
+  featured: {
+    eyebrow: "FEATURED COLLECTION",
+    title: "Built to hold. Styled to stand out.",
+    description:
+      "From crisp folding structures to gift-ready rigid boxes and coordinated carry bags, each format is tailored around how your product travels, displays, and opens.",
+    bannerAlt:
+      "Curated collection of custom micro-flute mailer, emerald folding carton, window cake box, tag cards, rigid gift box, and cream paper bag",
+    ctaLabel: "Explore Featured Categories",
+    ctaHref: "#catalog",
+  },
+  custom: {
+    eyebrow: "BESPOKE PACKAGING",
+    titleLines: ["Your Brand. Your Packaging.", "Your Way."],
+    description:
+      "Tell us what you're looking for, and let's explore a packaging solution that fits your product and brand.",
+    imageAlt:
+      "Unfolded white paperboard dieline prototype, tactile material swatches, gold-foil rigid box corner, and brass calipers on studio desk",
+    ctaLabel: "Request Quote",
+    ctaHref: "#quotation",
+    pillars: [
+      {
+        number: "01",
+        title: "Shape & Dimensions",
+        description:
+          "Packaging formats proportioned around your product footprint and presentation goals.",
+      },
+      {
+        number: "02",
+        title: "Offset & UV Printing",
+        description:
+          "Sharp brand color reproduction, clean typography, and coordinated outer or inner artwork.",
+      },
+      {
+        number: "03",
+        title: "Materials & Finishing",
+        description:
+          "Discuss suitable paper, corrugated board, and tactile finishing options for your application.",
+      },
+    ],
+  },
+  detail: {
+    backLabel: "All Products",
+    overviewTitle: "Product Overview",
+    applicationsTitle: "Key Applications",
+    characteristicsTitle: "Packaging Characteristics",
+    customizationTitle: "Customization Options",
+    customizationSubtitle:
+      "Tailor these parameters to match your product requirements. Final specifications are confirmed during quotation.",
+    industriesTitle: "Industries & Applications",
+    relatedTitle: "Related Categories",
+    requestQuoteLabel: "Request Custom Quote",
+    customNote:
+      "No fixed off-the-shelf pricing — every quotation is tailored to your dimensions, materials, print requirements, and quantity.",
+  },
+  quotation: {
+    eyebrow: "B2B QUOTATION ENQUIRY",
+    title: "Tell us what you're packing.",
+    description:
+      "Share your packaging details below for a tailored B2B enquiry. Only essential contact fields are required — leave technical fields open if you'd like our Sivakasi team to guide you.",
+    submitLabel: "Submit Enquiry",
+    submittingLabel: "Sending enquiry...",
+    disclaimer:
+      "This enquiry connects directly to our backend endpoint when available and never simulates a fake submission.",
+    offlineNoticeTitle: "Online enquiry server is currently unreachable.",
+    offlineNoticeBody:
+      "Your request was NOT submitted automatically. Please connect directly with our Sivakasi team using the phone or email below so nothing is missed.",
+  },
+  finalCta: {
+    eyebrow: "START YOUR PROJECT",
+    headlineLines: ["Let's Create Packaging", "Worth Remembering."],
+    description:
+      "Have a packaging requirement in mind? Let's discuss your next project.",
+    primaryCtaLabel: "Request a Quote",
+    primaryCtaHref: "/quote",
+    secondaryCtaLabel: "Contact Us",
+    secondaryCtaHref: "/contact",
+  },
+} as const;
+
+export const FOOTER_CONTENT = {
+  blurb:
+    "Sivakasi-based offset printing, UV printing, and custom packaging & box manufacturing with quality you can trust.",
+  quickLinksTitle: "Navigation",
+  productsTitle: "Products",
+  contactTitle: "Contact",
+  gstinLabel: "GSTIN",
+  copyrightSuffix: "All rights reserved.",
 } as const;

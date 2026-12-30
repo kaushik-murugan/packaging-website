@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { INTRO_HANDOFF_EVENT } from "@/components/animations/LoadingScreen";
 import { HOME_CONTENT } from "@/lib/constants/content";
+import { COMMON_IMAGES } from "@/lib/constants/images";
 
 export function HeroSection() {
   const heroRef = useRef<HTMLElement>(null);
@@ -180,7 +181,7 @@ export function HeroSection() {
                 className="hero-peacock-bg opacity-0 pointer-events-none select-none absolute -top-[20%] sm:-top-[17%] lg:-top-[20%] -left-[18%] sm:-left-[20%] lg:-left-[22%] w-[108%] sm:w-[112%] lg:w-[114%] z-0"
               >
                 <Image
-                  src="/images/common/hero-peacock-bg.png"
+                  src={COMMON_IMAGES.heroPeacockBg}
                   alt=""
                   width={924}
                   height={676}
@@ -192,7 +193,7 @@ export function HeroSection() {
               {/* Transparent Floating Packaging Boxes */}
               <div className="hero-showcase-img opacity-0 relative z-10 w-full">
                 <Image
-                  src="/images/common/hero-boxes-showcase-Photoroom.png"
+                  src={COMMON_IMAGES.heroBoxesShowcase}
                   alt={HOME_CONTENT.hero.showcaseImageAlt}
                   width={1310}
                   height={627}
