@@ -1,23 +1,29 @@
 /**
- * Centralized text & copy constants for Unique Printers.
- * Edit any headline, phone number, CTA, or page copy here
+ * Centralized text & copy constants for UNIQ PRINTERS.
+ * Grounded directly in the official UNIQ PRINTERS Company Profile PDF.
+ * Edit any headline, phone number, GSTIN, CTA, or page copy here
  * without touching component JSX.
  */
 
 export const BRAND_CONTENT = {
   name: "UNIQ PRINTERS",
   subTitle: "PACKAGING & PRINT",
+  tagline: "Quality You Can Trust",
   logoAlt: "UNIQ PRINTERS Logo",
-  phoneDisplay: "+91 98400 12345",
-  phoneHref: "tel:+919840012345",
+  gstin: "33AQSPK6744K1Z9",
+  address: "540/1 Kamarajar Road, Sivakasi",
+  phoneDisplay: "+91 94425 73184",
+  phoneHref: "tel:+919442573184",
+  email: "uniqprinters123@gmail.com",
+  emailHref: "mailto:uniqprinters123@gmail.com",
   callLabel: "Call Us Direct",
-  primaryCtaLabel: "Get Free Quote",
+  primaryCtaLabel: "Get Quote",
   primaryCtaHref: "/quote",
 } as const;
 
 export const ANNOUNCEMENT_CONTENT = {
   message:
-    "Low Minimums Starting From 500 Boxes — Free 24-Hr Digital Dieline Proof!",
+    "Sivakasi's Trusted B2B Partner — Offset Printing, UV Printing & Custom Box Manufacturing!",
 } as const;
 
 export const HOME_CONTENT = {
@@ -25,18 +31,21 @@ export const HOME_CONTENT = {
     headlinePrefix: "Custom boxes made easy",
     headlineHighlight: "for your brand",
     descriptionSegments: [
-      { text: "Supercharge your brand through the power of ", bold: false },
-      { text: "custom boxes", bold: true },
-      { text: " and ", bold: false },
-      { text: "custom packaging", bold: true },
       {
-        text: " built with precision. With low minimums, free structural design expertise, fast delivery, and in-house offset & UV presses, our specialists help you create ",
+        text: "At UNIQ PRINTERS, we help businesses of all sizes stand out with ",
+        bold: false,
+      },
+      { text: "custom boxes", bold: true },
+      { text: ", ", bold: false },
+      { text: "offset & UV printing", bold: true },
+      {
+        text: ", and complete packaging manufacturing from Sivakasi. Combining modern printing technology with skilled craftsmanship, we deliver ",
         bold: false,
       },
       { text: "custom printed packaging", bold: true },
-      { text: " that stands out.", bold: false },
+      { text: " with quality you can trust.", bold: false },
     ],
-    primaryCtaLabel: "Get Free Quote",
+    primaryCtaLabel: "Get Quote",
     primaryCtaHref: "/quote",
     secondaryCtaLabel: "Explore Custom Boxes",
     secondaryCtaHref: "/products",
@@ -46,7 +55,7 @@ export const HOME_CONTENT = {
 } as const;
 
 export const PAGE_TITLES = {
-  home: `${BRAND_CONTENT.name} — Custom Boxes & B2B Packaging Made Easy`,
+  home: `${BRAND_CONTENT.name} — ${BRAND_CONTENT.tagline}`,
   about: "About Us",
   products: "Products",
   services: "Services",
@@ -58,59 +67,75 @@ export const PAGE_TITLES = {
   notFoundBackLabel: "Back to Home",
 } as const;
 
+/**
+ * Distinct About Us PREVIEW shown when scrolling down the Home page (/).
+ * Intentionally different from ABOUT_CONTENT (/about) to avoid repetition.
+ */
+export const ABOUT_PREVIEW_CONTENT = {
+  eyebrow: "WELCOME TO UNIQ PRINTERS",
+  headlineLines: ["Protection Beyond", "Expectations."],
+  description:
+    "We bring ideas to life through premium-quality printing and innovative packaging solutions. Based in Sivakasi, we combine advanced printing technology with skilled craftsmanship to help businesses strengthen their brand identity and leave a lasting impression.",
+  learnMoreLabel: "Learn More",
+  learnMoreHref: "/about",
+} as const;
+
+/**
+ * Full About Us page content (/about) — distinct storytelling copy
+ * grounded in the official UNIQ PRINTERS Company Profile PDF.
+ */
 export const ABOUT_CONTENT = {
   intro: {
-    eyebrow: "ABOUT US",
-    headlineLines: ["Protection Beyond", "Expectations."],
+    eyebrow: "WHO WE ARE",
+    headlineLines: ["From Concept to", "Final Production."],
     description:
-      "UNIQ PRINTERS is a professional printing and packaging company specializing in offset printing, UV printing, and packaging & box manufacturing. We combine advanced printing technology with skilled craftsmanship to deliver quality solutions tailored to our clients' needs.",
+      "We are a professional printing and packaging company specializing in Offset Printing, UV Printing, and Packaging & Box Manufacturing. Whether you need attractive custom boxes, high-quality marketing materials, or premium commercial printing, our experienced team delivers every project with precision and excellence.",
     scrollHint: "Scroll to explore our story",
-    learnMoreLabel: "Learn More",
-    learnMoreHref: "/about",
   },
   story: {
-    eyebrow: "OUR STORY",
+    eyebrow: "WHY UNIQ PRINTERS",
     statementWords: [
-      { text: "Every", highlight: false },
-      { text: "great", highlight: false },
-      { text: "brand", highlight: false },
-      { text: "begins", highlight: false },
-      { text: "with", highlight: false },
-      { text: "a", highlight: false },
+      { text: "From", highlight: false },
       { text: "first", highlight: false },
-      { text: "impression.", highlight: false },
-      { text: "We", highlight: false },
-      { text: "engineer", highlight: false },
-      { text: "custom", highlight: true },
-      { text: "packaging", highlight: true },
-      { text: "that", highlight: false },
-      { text: "protects", highlight: false },
-      { text: "what", highlight: false },
-      { text: "you", highlight: false },
-      { text: "build", highlight: false },
-      { text: "—", highlight: false },
-      { text: "and", highlight: false },
-      { text: "elevates", highlight: false },
+      { text: "concept", highlight: false },
+      { text: "to", highlight: false },
+      { text: "final", highlight: false },
+      { text: "dispatch,", highlight: false },
+      { text: "we", highlight: false },
+      { text: "pair", highlight: false },
+      { text: "modern", highlight: true },
+      { text: "printing", highlight: true },
+      { text: "technology", highlight: true },
+      { text: "with", highlight: false },
+      { text: "dependable", highlight: false },
+      { text: "service", highlight: false },
+      { text: "so", highlight: false },
       { text: "every", highlight: false },
-      { text: "unboxing.", highlight: true },
+      { text: "product", highlight: false },
+      { text: "carries", highlight: false },
+      { text: "consistent", highlight: false },
+      { text: "quality", highlight: true },
+      { text: "you", highlight: false },
+      { text: "can", highlight: false },
+      { text: "trust.", highlight: true },
     ],
     stats: [
-      { value: "500+", label: "Minimum Order Quantity" },
-      { value: "24-Hr", label: "Digital Dieline Proof" },
-      { value: "100%", label: "In-House Press & Finishing" },
+      { value: "Sivakasi", label: "Printing & Packaging Hub" },
+      { value: "8+", label: "Core Print & Box Lines" },
+      { value: "100%", label: "Custom-Tailored Solutions" },
     ],
   },
   expertise: {
     eyebrow: "OUR EXPERTISE",
-    title: "From Ink to Unboxing.",
+    title: "Print, Package, Protect & Deliver.",
     subtitle:
-      "Four tightly controlled stages inside our own production workflow ensure color fidelity, structural durability, and dependable B2B dispatch.",
+      "End-to-end commercial offset printing and custom box manufacturing tailored for food, retail, pharma, gifting, and corporate brands.",
     steps: [
       {
         number: "01",
         title: "Print",
         description:
-          "High-quality offset and UV printing for brochures, flyers, catalogues, labels, stationery and more.",
+          "Offset and UV printing for brochures, catalogues, flyers, business cards, letterheads, posters, product manuals, calendars, food stickers, and corporate stationery.",
         imageSrc: "/images/about/step-01-print.jpg",
         imageAlt:
           "Custom offset and UV printed catalogues, brochures, business cards, and sticker label rolls by UNIQ PRINTERS",
@@ -120,7 +145,7 @@ export const ABOUT_CONTENT = {
         number: "02",
         title: "Package",
         description:
-          "Custom packaging solutions including sweet boxes, food packaging, gift boxes, cosmetic boxes, pharmaceutical packaging and more.",
+          "Custom sweet boxes, cake boxes, food packaging, gift boxes, cosmetic boxes, pharmaceutical cartons, metallic boxes, and agarbatti boxes built to your exact specs.",
         imageSrc: "/images/about/step-02-package.jpg",
         imageAlt:
           "Matte emerald rigid box, kraft sweet box, and gable-top pastry box crafted by UNIQ PRINTERS",
@@ -130,7 +155,7 @@ export const ABOUT_CONTENT = {
         number: "03",
         title: "Protect",
         description:
-          "Durable and well-designed packaging that keeps your products safe and enhances your brand presentation.",
+          "Durable corrugated and custom-printed retail packaging engineered to keep products safe in transit while elevating every brand presentation.",
         imageSrc: "/images/about/step-03-protect.jpg",
         imageAlt:
           "Open kraft mailer box with forest green interior and custom botanical tissue wrap",
@@ -140,7 +165,7 @@ export const ABOUT_CONTENT = {
         number: "04",
         title: "Deliver",
         description:
-          "Timely and reliable delivery with consistent quality, ensuring every project reaches you with care and excellence.",
+          "Timely, reliable delivery backed by competitive pricing, responsive customer support, and consistent quality assurance across every batch.",
         imageSrc: "/images/about/step-04-deliver.jpg",
         imageAlt:
           "Stacked eco-friendly corrugated shipping cartons branded in forest green ready for dispatch",
@@ -149,39 +174,83 @@ export const ABOUT_CONTENT = {
     ],
   },
   values: {
-    eyebrow: "OUR VALUES",
-    title: "Crafted with conviction.",
+    eyebrow: "OUR FOUNDATION",
+    title: "Driven by purpose and precision.",
     subtitle:
-      "Three principles that guide every die-cut, ink calibration, and production batch leaving our floor.",
+      "The mission, vision, and commitment that shape every partnership we build at UNIQ PRINTERS.",
     items: [
       {
         index: "01",
-        title: "Trust & Brand Impact",
+        title: "Our Mission",
         description:
-          "Innovative, high-quality printing and packaging solutions that communicate your brand effectively and build lasting B2B partnerships.",
+          "To provide innovative, high-quality printing and packaging solutions that help businesses communicate their brand effectively while building long-term relationships through trust, quality, and excellent service.",
       },
       {
         index: "02",
-        title: "Food-Safe Responsibility",
+        title: "Our Vision",
         description:
-          "Virgin paperboards, low-migration vegetable inks, and recyclable kraft structures designed for bakeries, sweets, and modern food brands.",
+          "To become a leading printing and packaging company recognized for creativity, quality, innovation, and customer satisfaction.",
       },
       {
         index: "03",
-        title: "Precision in Every Batch",
+        title: "Our Commitment",
         description:
-          "Every project is handled with strict care—from custom dieline engineering and proof sign-off to final pre-dispatch quality checks.",
+          "Every project we undertake is treated with the highest level of care and attention to detail. We are committed to delivering products that exceed expectations and contribute to our clients' success.",
       },
     ],
   },
   cta: {
-    eyebrow: "LET'S BUILD TOGETHER",
-    title: "Ready to think outside the box?",
+    eyebrow: "LET'S CREATE SOMETHING GREAT TOGETHER",
+    title: "Your trusted printing partner.",
     description:
-      "Share your box dimensions, quantities, and finish ideas. Our packaging specialists reply with a tailored factory quote and free dieline guidance.",
-    primaryCtaLabel: "Get Free Quote",
+      "Whether you are launching a new product, promoting your business, or enhancing your brand through premium packaging, reach out to our Sivakasi team for a tailored quotation.",
+    primaryCtaLabel: "Get Quote",
     primaryCtaHref: "/quote",
     secondaryCtaLabel: "Explore Products",
     secondaryCtaHref: "/products",
   },
+} as const;
+
+export const COMPANY_CAPABILITIES = {
+  offsetPrinting: [
+    "Brochures",
+    "Catalogues",
+    "Flyers",
+    "Business Cards",
+    "Letterheads",
+    "Posters",
+    "Product Manuals",
+    "Calendars",
+    "Corporate Stationery",
+  ],
+  packagingAndBoxes: [
+    "Sweet Boxes",
+    "Food Packaging",
+    "Gift Boxes",
+    "Cosmetic Boxes",
+    "Pharmaceutical Packaging",
+    "Corrugated Boxes",
+    "Retail Product Boxes",
+    "Custom Printed Packaging",
+  ],
+  pdfShowcaseLines: [
+    "Boxes & Cake Boxes",
+    "Metallic Boxes",
+    "Flyers",
+    "Brochures",
+    "Food Product Stickers",
+    "Company Stationery",
+    "Calendars",
+    "Agarbatti Boxes",
+  ],
+  whyChooseUs: [
+    "Premium Print Quality",
+    "Modern Printing Technology",
+    "Creative Design Support",
+    "Customized Printing Solutions",
+    "Timely Delivery",
+    "Competitive Pricing",
+    "Reliable Customer Service",
+    "Consistent Quality Assurance",
+  ],
 } as const;

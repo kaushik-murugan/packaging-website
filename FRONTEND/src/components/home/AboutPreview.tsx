@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { ABOUT_CONTENT } from "@/lib/constants/content";
+import { ABOUT_PREVIEW_CONTENT } from "@/lib/constants/content";
 
 export function AboutPreview() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -108,7 +108,7 @@ export function AboutPreview() {
         <div className="lg:col-span-6 flex flex-col gap-5">
           <div className="flex items-center gap-4">
             <span className="home-about-fade font-mono text-[12px] sm:text-[13px] font-medium tracking-[0.18em] text-light-on-primary-container uppercase">
-              {ABOUT_CONTENT.intro.eyebrow}
+              {ABOUT_PREVIEW_CONTENT.eyebrow}
             </span>
             <span
               aria-hidden="true"
@@ -117,7 +117,7 @@ export function AboutPreview() {
           </div>
 
           <h2 className="font-headline text-[38px] leading-[42px] sm:text-[52px] sm:leading-[58px] lg:text-[60px] lg:leading-[64px] font-bold tracking-[-1.2px] text-light-on-primary">
-            {ABOUT_CONTENT.intro.headlineLines.map((line) => (
+            {ABOUT_PREVIEW_CONTENT.headlineLines.map((line) => (
               <span key={line} className="block overflow-hidden pb-1">
                 <span className="home-about-mask-line block">{line}</span>
               </span>
@@ -133,14 +133,14 @@ export function AboutPreview() {
           />
           <div className="flex flex-col gap-7 justify-center items-start">
             <p className="home-about-fade font-body text-[16px] leading-[26px] sm:text-[18px] sm:leading-[30px] text-light-inverse-on-surface max-w-[540px] text-pretty">
-              {ABOUT_CONTENT.intro.description}
+              {ABOUT_PREVIEW_CONTENT.description}
             </p>
 
             <Link
-              href={ABOUT_CONTENT.intro.learnMoreHref}
+              href={ABOUT_PREVIEW_CONTENT.learnMoreHref}
               className="home-about-fade inline-flex items-center gap-2 px-7 py-3.5 rounded-[8px] bg-brand-cream text-light-primary font-label text-[14px] font-semibold hover:bg-light-on-primary-container transition-colors duration-150 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cream focus-visible:ring-offset-2 focus-visible:ring-offset-light-primary"
             >
-              <span>{ABOUT_CONTENT.intro.learnMoreLabel}</span>
+              <span>{ABOUT_PREVIEW_CONTENT.learnMoreLabel}</span>
               <ArrowRight
                 className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-1"
                 aria-hidden="true"
