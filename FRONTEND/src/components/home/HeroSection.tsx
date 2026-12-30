@@ -177,7 +177,7 @@ export function HeroSection() {
               {/* Transparent Watercolor Peacock — anchored behind & beneath the box cluster */}
               <div
                 aria-hidden="true"
-                className="hero-peacock-bg opacity-0 pointer-events-none select-none absolute -top-[22%] sm:-top-[26%] lg:-top-[30%] -left-[18%] sm:-left-[20%] lg:-left-[22%] w-[108%] sm:w-[112%] lg:w-[114%] z-0"
+                className="hero-peacock-bg opacity-0 pointer-events-none select-none absolute -top-[20%] sm:-top-[23%] lg:-top-[25%] -left-[18%] sm:-left-[20%] lg:-left-[22%] w-[108%] sm:w-[112%] lg:w-[114%] z-0"
               >
                 <Image
                   src="/images/common/hero-peacock-bg.png"
@@ -192,7 +192,7 @@ export function HeroSection() {
               {/* Transparent Floating Packaging Boxes */}
               <div className="hero-showcase-img opacity-0 relative z-10 w-full">
                 <Image
-                  src="/images/common/hero-boxes-showcase.png"
+                  src="/images/common/hero-boxes-showcase-Photoroom.png"
                   alt={HOME_CONTENT.hero.showcaseImageAlt}
                   width={1310}
                   height={627}
