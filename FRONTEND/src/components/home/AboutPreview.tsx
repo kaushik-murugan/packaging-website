@@ -71,17 +71,6 @@ export function AboutPreview() {
           "-=0.5"
         );
 
-      gsap.to(".home-about-wave", {
-        yPercent: -14,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
       return () => {
         ScrollTrigger.getAll().forEach((st) => {
           if (st.trigger === sectionRef.current) st.kill();
@@ -155,7 +144,7 @@ export function AboutPreview() {
         aria-hidden="true"
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
-        className="home-about-wave pointer-events-none absolute bottom-0 left-0 w-full h-14 sm:h-20 lg:h-24"
+        className="home-about-wave pointer-events-none absolute -bottom-[1px] left-0 block w-full h-14 sm:h-20 lg:h-24"
       >
         <path
           d="M0,78 C320,130 680,10 1080,68 C1260,95 1370,74 1440,56 L1440,120 L0,120 Z"

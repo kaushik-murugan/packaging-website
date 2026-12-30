@@ -91,18 +91,6 @@ export function AboutStory() {
           "-=0.55"
         );
 
-      // Subtle parallax on intro bottom wave & scroll hint
-      gsap.to(".about-intro-wave", {
-        yPercent: -18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".about-intro-section",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
       // 2. Our Story — Apple-style word-by-word scroll illumination (+ pin on desktop)
       const mm = gsap.matchMedia();
 
@@ -355,7 +343,7 @@ export function AboutStory() {
           aria-hidden="true"
           viewBox="0 0 1440 120"
           preserveAspectRatio="none"
-          className="about-intro-wave pointer-events-none absolute bottom-0 left-0 w-full h-14 sm:h-20 lg:h-24"
+          className="about-intro-wave pointer-events-none absolute -bottom-[1px] left-0 block w-full h-14 sm:h-20 lg:h-24"
         >
           <path
             d="M0,78 C320,130 680,10 1080,68 C1260,95 1370,74 1440,56 L1440,120 L0,120 Z"
@@ -387,11 +375,10 @@ export function AboutStory() {
                 {ABOUT_CONTENT.story.statementWords.map((word, idx) => (
                   <span
                     key={`${word.text}-${idx}`}
-                    className={`about-story-word inline-block mr-[0.26em] opacity-20 transition-colors ${
-                      word.highlight
-                        ? "text-light-primary"
-                        : "text-light-on-surface"
-                    }`}
+                    className={`about-story-word inline-block mr-[0.26em] opacity-20 transition-colors ${word.highlight
+                      ? "text-light-primary"
+                      : "text-light-on-surface"
+                      }`}
                   >
                     {word.text}
                   </span>
@@ -471,16 +458,14 @@ export function AboutStory() {
                     {/* Soft sage botanical corner accent */}
                     <div
                       aria-hidden="true"
-                      className={`pointer-events-none absolute -bottom-16 w-72 h-72 rounded-full bg-light-secondary-container/45 blur-2xl ${
-                        isTextLeft ? "right-16" : "left-16"
-                      }`}
+                      className={`pointer-events-none absolute -bottom-16 w-72 h-72 rounded-full bg-light-secondary-container/45 blur-2xl ${isTextLeft ? "right-16" : "left-16"
+                        }`}
                     />
 
                     {/* Text Block */}
                     <div
-                      className={`relative z-10 lg:col-span-6 p-7 sm:p-10 lg:p-12 flex items-center gap-5 sm:gap-7 ${
-                        isTextLeft ? "lg:order-1" : "lg:order-2"
-                      }`}
+                      className={`relative z-10 lg:col-span-6 p-7 sm:p-10 lg:p-12 flex items-center gap-5 sm:gap-7 ${isTextLeft ? "lg:order-1" : "lg:order-2"
+                        }`}
                     >
                       {/* Number Badge */}
                       <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-light-primary text-light-on-primary font-headline text-[16px] sm:text-[18px] font-bold flex items-center justify-center shrink-0 shadow-sm tabular-nums">
@@ -505,9 +490,8 @@ export function AboutStory() {
 
                     {/* Masked Parallax Image Block */}
                     <div
-                      className={`relative lg:col-span-6 min-h-[240px] sm:min-h-[290px] lg:min-h-[300px] overflow-hidden ${
-                        isTextLeft ? "lg:order-2" : "lg:order-1"
-                      }`}
+                      className={`relative lg:col-span-6 min-h-[240px] sm:min-h-[290px] lg:min-h-[300px] overflow-hidden ${isTextLeft ? "lg:order-2" : "lg:order-1"
+                        }`}
                     >
                       <div className="about-step-img-mask absolute inset-0 overflow-hidden bg-light-surface-container">
                         <Image
