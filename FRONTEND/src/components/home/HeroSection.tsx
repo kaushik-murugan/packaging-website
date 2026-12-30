@@ -177,7 +177,7 @@ export function HeroSection() {
               {/* Transparent Watercolor Peacock — anchored behind & beneath the box cluster */}
               <div
                 aria-hidden="true"
-                className="hero-peacock-bg opacity-0 pointer-events-none select-none absolute -top-[20%] sm:-top-[23%] lg:-top-[25%] -left-[18%] sm:-left-[20%] lg:-left-[22%] w-[108%] sm:w-[112%] lg:w-[114%] z-0"
+                className="hero-peacock-bg opacity-0 pointer-events-none select-none absolute -top-[20%] sm:-top-[17%] lg:-top-[20%] -left-[18%] sm:-left-[20%] lg:-left-[22%] w-[108%] sm:w-[112%] lg:w-[114%] z-0"
               >
                 <Image
                   src="/images/common/hero-peacock-bg.png"
