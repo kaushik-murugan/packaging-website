@@ -18,6 +18,8 @@ export const BRAND_CONTENT = {
   phoneHref: "tel:+919442573184",
   email: "uniqprinters123@gmail.com",
   emailHref: "mailto:uniqprinters123@gmail.com",
+  // Demo URL. Replace with the official UNIQ PRINTERS profile.
+  instagramHref: "https://www.instagram.com/",
   callLabel: "Call Us Direct",
   primaryCtaLabel: "Get Quote",
   primaryCtaHref: "/quote",

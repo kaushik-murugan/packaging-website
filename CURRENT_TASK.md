@@ -4,13 +4,20 @@
 > - `PROJECT_PROGRESS.md` = overall project roadmap, setup, versions, and session history.
 > - `CURRENT_TASK.md` = active task focus, files in play, decisions, and immediate next steps.
 
-**Last Updated:** 2026-12-30  
-**Status:** Products Experience (Home Preview + `/products` + `/products/[category]` + `/quote`) **COMPLETE & Build-Verified (`typecheck`, `lint`, `next build` — 20/20 static pages)**  
+**Last Updated:** 2026-12-31
+
+**Status:** Products catalog updated to a uniform, responsive grid. Removed the hero peacock watermark.
 
 ---
 
 ## 1. Active Task Focus
 - **Completed This Task:**
+  - Balanced the mobile footer with side-by-side Quick Links and Products, a centered brand block, and a full-width contact row.
+  - The Products hero advances every three seconds and wraps from the last image to the first, including after a visitor taps a carousel dot. Keyboard focus pauses the loop.
+  - Removed the transparent peacock from the Products hero while preserving the artwork in Start Your Project.
+  - Matched the supplied catalog reference with four equal-width desktop cards per row, consistent image proportions, and compact card spacing. The existing card hover animations and filter transitions remain in use.
+  - Fixed the Featured Collection scroll reveal after catalog filter changes. The scroll triggers now measure the filtered layout. Verified all four filters and the Featured Collection reveal in desktop Chrome.
+  - Added automatic rotation with a crossfade to the four featured images in the `/products` hero. The existing dots still select a category directly, and the pause button, hover, keyboard focus, and reduced-motion preference control autoplay.
   - Extracted the 8 cohesive product studio images from `uniq_products.html` sprite sheet into `FRONTEND/public/images/products/` (`food-sweet-boxes.jpg`, `micro-flute-boxes.jpg`, `ice-cream-boxes.jpg`, `mono-cartons.jpg`, `paper-bags.jpg`, `tag-cards.jpg`, `rigid-boxes.jpg`, `cake-boxes.jpg`).
   - Generated 3 widescreen editorial studio photos into `FRONTEND/public/images/products/` (`products-preview-cluster.jpg`, `featured-packaging-banner.jpg`, `custom-packaging-studio.jpg`).
   - Created centralized image registry `FRONTEND/src/lib/constants/images.ts` (`COMMON_IMAGES`, `ABOUT_IMAGES`, `PRODUCT_IMAGES`, `PRODUCTS_PAGE_IMAGES`) and migrated `Navbar`, `HeroSection`, `content.ts` (`ABOUT_CONTENT`), `Footer`, and all Products components to use it — zero hardcoded image paths.
@@ -30,6 +37,7 @@
 - `FRONTEND/src/lib/schemas/quote.ts` — Added `b2bEnquirySchema` matching prompt's exact B2B form fields.
 - `FRONTEND/src/lib/gsap.ts` — Registers `ScrollTrigger`, `Flip`, and `useGSAP`.
 - `FRONTEND/src/components/home/ProductsPreview.tsx` — Home page packaging preview matching reference layout.
+- `FRONTEND/src/components/products/ProductsHero.tsx` — Featured image rotation and manual category previews.
 - `FRONTEND/src/components/products/*` — `ProductsHero`, `ProductCard`, `ProductsCatalog`, `FeaturedShowcase`, `CustomPackagingSection`, `ProductsFinalCta`, `ProductsPageView`, `ProductDetailView`.
 - `FRONTEND/src/components/quote/QuotationForm.tsx` — Honest B2B quotation enquiry form (`NEXT_PUBLIC_API_URL/api/quotes`).
 - `FRONTEND/src/components/common/MagneticButton.tsx` — Subtle cursor-magnetic CTA wrapper (`prefers-reduced-motion` & touch safe).
@@ -38,6 +46,7 @@
 ---
 
 ## 3. Immediate Next Steps
+- [ ] Replace the demo Instagram homepage URL in `BRAND_CONTENT.instagramHref` with the official profile URL.
 - [ ] Review `/`, `/products`, `/products/cake-boxes` (and other 7 slugs), and `/quote` in browser (`cd FRONTEND; npm run dev`).
 - [ ] Choose the next page to design (**Services**, **Infrastructure**, **Certificate**, or **Contact**).
 - [ ] Replace placeholder/generated images in `FRONTEND/src/lib/constants/images.ts` when final company photography arrives.

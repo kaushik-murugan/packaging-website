@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { Info } from "lucide-react";
-import { Flip, gsap, useGSAP } from "@/lib/gsap";
+import { Flip, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import {
   PRODUCTS_CATALOG,
   PRODUCT_FILTERS,
@@ -14,12 +14,13 @@ import { cn } from "@/lib/utils";
 
 /**
  * Interactive 8-category B2B catalog with GSAP Flip layout transitions.
- * Supports multi-category tags and an asymmetric editorial 3-column desktop grid.
+ * Supports multi-category tags and a uniform four-column desktop grid.
  */
 export function ProductsCatalog() {
   const sectionRef = useRef<HTMLElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const flipStateRef = useRef<Flip.FlipState | null>(null);
+  const gridRevealRef = useRef<gsap.core.Tween | null>(null);
   const [activeFilter, setActiveFilter] = useState<ProductFilterGroup>("all");
 
   const visibleProducts =
@@ -36,7 +37,8 @@ export function ProductsCatalog() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (!prefersReduced && gridRef.current) {
+    if (!prefersReduced && gridRef.current && gridRevealRef.current) {
+      gridRevealRef.current.progress(1);
       const cards = gridRef.current.querySelectorAll(".product-catalog-card");
       flipStateRef.current = Flip.getState(cards);
     } else {
@@ -46,36 +48,36 @@ export function ProductsCatalog() {
     setActiveFilter(nextFilter);
   }
 
-  // Execute GSAP Flip right after React commits filtered DOM nodes
   useLayoutEffect(() => {
     const state = flipStateRef.current;
-    if (!state || !gridRef.current) return;
     flipStateRef.current = null;
 
-    Flip.from(state, {
+    // The filtered grid changes where the Featured Collection enters the viewport.
+    ScrollTrigger.refresh();
+    if (!state || !gridRef.current) return;
+
+    const transition = Flip.from(state, {
+      targets: gridRef.current.querySelectorAll(".product-catalog-card"),
       duration: 0.58,
       ease: "power3.inOut",
-      absolute: true,
-      nested: true,
+      scale: true,
       onEnter: (elements) =>
-        gsap.fromTo(
-          elements,
-          { opacity: 0, scale: 0.94, y: 18 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.48, ease: "power3.out" }
-        ),
-      onLeave: (elements) =>
-        gsap.to(elements, {
+        gsap.from(elements, {
           opacity: 0,
-          scale: 0.95,
-          duration: 0.3,
-          ease: "power2.in",
+          duration: 0.48,
+          ease: "power3.out",
+          clearProps: "opacity",
         }),
     });
+
+    return () => {
+      transition.progress(1).kill();
+    };
   }, [activeFilter]);
 
   // Initial scroll-triggered reveal
   useGSAP(
-    () => {
+    (context) => {
       const prefersReduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
@@ -94,38 +96,28 @@ export function ProductsCatalog() {
         },
       });
 
-      gsap.from(".product-catalog-card", {
-        y: 34,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: gridRef.current,
-          start: "top 86%",
-          once: true,
-        },
+      ScrollTrigger.create({
+        trigger: gridRef.current,
+        start: "top 86%",
+        once: true,
+        onEnter: () => context.add(() => {
+          gridRevealRef.current = gsap.from(".product-catalog-card", {
+            y: 34,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
+        }),
       });
+
+      return () => {
+        gridRevealRef.current = null;
+      };
     },
     { scope: sectionRef }
   );
-
-  // Subtle asymmetric editorial layout on desktop when showing All 8 categories:
-  // Row 1: [Wide 2 cols] [Standard 1 col]  -> 3 cols (2 items)
-  // Row 2: [Standard] [Standard] [Standard] -> 3 cols (3 items)
-  // Row 3: [Standard] [Standard] [Standard] -> 3 cols (3 items)
-  function getLayoutProps(index: number) {
-    if (activeFilter !== "all") {
-      return { variant: "standard" as const, spanClass: "" };
-    }
-    if (index === 0) {
-      return {
-        variant: "wide" as const,
-        spanClass: "lg:col-span-2",
-      };
-    }
-    return { variant: "standard" as const, spanClass: "" };
-  }
 
   return (
     <section
@@ -135,7 +127,7 @@ export function ProductsCatalog() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section Heading */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end mb-10 sm:mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end mb-8 sm:mb-10">
           <div className="lg:col-span-7 flex flex-col gap-3">
             <span className="catalog-intro-item font-mono text-[12px] font-medium tracking-[0.18em] text-light-primary uppercase inline-flex items-center gap-3">
               <span className="w-8 h-[1px] bg-light-primary inline-block" />
@@ -146,13 +138,13 @@ export function ProductsCatalog() {
             </h2>
           </div>
 
-          <p className="catalog-intro-item lg:col-span-5 font-body text-[15.5px] leading-[25px] text-light-on-surface-variant max-w-md lg:justify-self-end text-pretty">
+          <p className="catalog-intro-item lg:col-span-5 max-w-lg font-body text-[15.5px] leading-[25px] text-light-on-surface-variant text-pretty lg:border-l lg:border-light-outline-variant lg:py-2 lg:pl-7">
             {PRODUCTS_PAGE_CONTENT.catalog.subtitle}
           </p>
         </div>
 
         {/* Filter Toolbar */}
-        <div className="catalog-intro-item flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 mb-10 border-y border-light-outline-variant/65">
+        <div className="catalog-intro-item flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 mb-8 sm:mb-10 border-y border-light-outline-variant/65">
           <div
             role="group"
             aria-label="Filter product categories"
@@ -188,22 +180,13 @@ export function ProductsCatalog() {
           </span>
         </div>
 
-        {/* Asymmetric 3-Column Editorial Grid */}
         <div
           ref={gridRef}
-          className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch"
+          className="relative grid grid-cols-1 gap-5 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 min-[72rem]:grid-cols-4"
         >
-          {visibleProducts.map((product, index) => {
-            const { variant, spanClass } = getLayoutProps(index);
-            return (
-              <ProductCard
-                key={product.id}
-                product={product}
-                layoutVariant={variant}
-                className={spanClass}
-              />
-            );
-          })}
+          {visibleProducts.map((product) => (
+            <ProductCard key={product.id} product={product} compact />
+          ))}
         </div>
 
         {/* Made-To-Order B2B Notice */}

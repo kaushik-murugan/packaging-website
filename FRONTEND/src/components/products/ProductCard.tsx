@@ -11,9 +11,7 @@ import { PRODUCTS_PAGE_CONTENT } from "@/lib/constants/content";
 
 interface ProductCardProps {
   product: ProductCatalogItem;
-  /** Asymmetric editorial spanning on desktop 3-column grid */
-  layoutVariant?: "tall" | "wide" | "standard";
-  className?: string;
+  compact?: boolean;
 }
 
 /**
@@ -23,8 +21,7 @@ interface ProductCardProps {
  */
 export function ProductCard({
   product,
-  layoutVariant = "standard",
-  className,
+  compact = false,
 }: ProductCardProps) {
   const imageRef = useRef<HTMLImageElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -106,23 +103,13 @@ export function ProductCard({
     }
   }
 
-  const aspectClass =
-    layoutVariant === "wide"
-      ? "aspect-[4/3] lg:aspect-[16/10]"
-      : layoutVariant === "tall"
-        ? "aspect-[4/3] lg:aspect-[4/4]"
-        : "aspect-[4/3] lg:aspect-[5/4]";
-
   return (
     <article
       data-flip-id={product.id}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={cn(
-        "product-catalog-card group relative flex flex-col justify-between rounded-[10px] border border-light-outline-variant/65 bg-light-surface-container-lowest overflow-hidden transition-colors duration-300 hover:bg-light-surface-container-low/55 hover:border-light-primary/50",
-        className
-      )}
+      className="product-catalog-card group relative flex flex-col justify-between rounded-[10px] border border-light-outline-variant/65 bg-light-surface-container-lowest overflow-hidden transition-colors duration-300 hover:bg-light-surface-container-low/55 hover:border-light-primary/50"
     >
       {/* Image Link Area */}
       <div>
@@ -130,7 +117,7 @@ export function ProductCard({
           href={`/products/${product.slug}`}
           className={cn(
             "relative block w-full overflow-hidden bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary",
-            aspectClass
+            compact ? "aspect-[5/4]" : "aspect-[4/3] lg:aspect-[5/4]"
           )}
           aria-label={`Explore ${product.name}`}
         >
@@ -141,21 +128,24 @@ export function ProductCard({
             fill
             loading="lazy"
             sizes={
-              layoutVariant === "wide"
-                ? "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 66vw"
+              compact
+                ? "(min-width: 1280px) 290px, (min-width: 1152px) calc(25vw - 30px), (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 640px) calc(50vw - 34px), calc(100vw - 32px)"
                 : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
             }
             className="object-cover will-change-transform"
           />
 
           {/* Subtle index stamp */}
-          <span className="absolute top-4 left-4 px-2.5 py-1 rounded-[4px] bg-brand-cream/90 backdrop-blur-sm border border-light-outline-variant/50 font-mono text-[11px] font-medium tracking-[0.12em] text-light-primary tabular-nums">
+          <span className={cn(
+            "absolute px-2.5 py-1 rounded-[4px] bg-brand-cream/90 backdrop-blur-sm border border-light-outline-variant/50 font-mono text-[11px] font-medium tracking-[0.12em] text-light-primary tabular-nums",
+            compact ? "top-3 left-3" : "top-4 left-4"
+          )}>
             {product.order}
           </span>
         </Link>
 
         {/* Copy Area */}
-        <div className="p-6 pb-4 flex flex-col gap-3">
+        <div className={cn("flex flex-col", compact ? "gap-2 p-4" : "gap-3 p-6 pb-4")}>
           <div className="flex flex-wrap items-center gap-2">
             {product.filterGroups.map((group) => (
               <span
@@ -177,28 +167,40 @@ export function ProductCard({
           >
             <h3
               ref={titleRef}
-              className="font-headline text-[23px] sm:text-[26px] leading-[30px] font-bold tracking-[-0.5px] text-light-on-surface will-change-transform"
+              className={cn(
+                "font-headline font-bold tracking-[-0.5px] text-light-on-surface will-change-transform",
+                compact ? "text-[22px] leading-[26px]" : "text-[23px] sm:text-[26px] leading-[30px]"
+              )}
             >
               {product.name}
             </h3>
           </Link>
 
-          <p className="font-body text-[14.5px] leading-[22px] text-light-on-surface-variant max-w-md text-pretty">
+          <p className={cn(
+            "font-body text-light-on-surface-variant max-w-md text-pretty",
+            compact ? "text-[14px] leading-[20px]" : "text-[14.5px] leading-[22px]"
+          )}>
             {product.shortDescription}
           </p>
         </div>
       </div>
 
       {/* Bottom Action Bar — B2B Only (No Cart / No Pricing) */}
-      <div className="px-6 py-4 mt-2 border-t border-light-outline-variant/45 flex items-center justify-between gap-4">
+      <div className={cn(
+        "border-t border-light-outline-variant/45 flex items-center justify-between",
+        compact ? "mt-1 flex-wrap gap-2 px-3 py-3 text-[12px]" : "mt-2 gap-4 px-6 py-4 text-[13.5px]"
+      )}>
         <Link
           href={`/products/${product.slug}`}
-          className="inline-flex items-center gap-1.5 font-label text-[13.5px] font-semibold text-light-on-surface group-hover:text-light-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
+          className="inline-flex items-center gap-1.5 font-label font-semibold text-light-on-surface group-hover:text-light-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
         >
           <span>{PRODUCTS_PAGE_CONTENT.catalog.exploreCtaLabel}</span>
           <span
             ref={arrowRef}
-            className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-light-outline-variant/70 text-light-primary group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-colors duration-200 will-change-transform"
+            className={cn(
+              "inline-flex shrink-0 items-center justify-center rounded-full border border-light-outline-variant/70 text-light-primary group-hover:bg-light-primary group-hover:border-light-primary group-hover:text-light-on-primary transition-colors duration-200 will-change-transform",
+              compact ? "size-5" : "size-6"
+            )}
             aria-hidden="true"
           >
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -207,7 +209,10 @@ export function ProductCard({
 
         <Link
           href={`/quote?category=${product.slug}`}
-          className="font-label text-[13px] font-semibold text-light-primary hover:text-light-primary-container underline underline-offset-4 decoration-light-primary/40 hover:decoration-light-primary transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
+          className={cn(
+            "font-label font-semibold text-light-primary hover:text-light-primary-container underline underline-offset-4 decoration-light-primary/40 hover:decoration-light-primary transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm",
+            !compact && "text-[13px]"
+          )}
         >
           {PRODUCTS_PAGE_CONTENT.catalog.quoteCtaLabel}
         </Link>

@@ -1,21 +1,52 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Pause, Play } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { PRODUCTS_PAGE_CONTENT } from "@/lib/constants/content";
-import { COMMON_IMAGES } from "@/lib/constants/images";
 import { PRODUCTS_CATALOG } from "@/lib/constants/products";
 import { MagneticButton } from "@/components/common/MagneticButton";
 
-const HERO_FEATURED_INDICES = [0, 7, 6, 4]; // Food & Sweet, Cake, Rigid, Paper Bags
+// Food & Sweet, Cake, Rigid, Paper Bags
+const HERO_FEATURED_PRODUCTS = [0, 7, 6, 4].map((index) => PRODUCTS_CATALOG[index]);
+const HERO_ROTATION_INTERVAL_MS = 4000;
 
 export function ProductsHero() {
   const heroRef = useRef<HTMLElement>(null);
   const [activeIdx, setActiveIdx] = useState(0);
-  const activeProduct = PRODUCTS_CATALOG[HERO_FEATURED_INDICES[activeIdx]];
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [hasKeyboardFocus, setHasKeyboardFocus] = useState(false);
+  const activeProduct = HERO_FEATURED_PRODUCTS[activeIdx];
+  const nextProduct = HERO_FEATURED_PRODUCTS[(activeIdx + 1) % HERO_FEATURED_PRODUCTS.length];
+
+  useEffect(() => {
+    if (isPaused || isHovered || hasKeyboardFocus) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+
+    function scheduleRotation() {
+      window.clearTimeout(timer);
+      if (document.hidden || reducedMotion.matches) return;
+
+      timer = window.setTimeout(() => {
+        setActiveIdx((index) => (index + 1) % HERO_FEATURED_PRODUCTS.length);
+      }, HERO_ROTATION_INTERVAL_MS);
+    }
+
+    scheduleRotation();
+    document.addEventListener("visibilitychange", scheduleRotation);
+    reducedMotion.addEventListener("change", scheduleRotation);
+
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", scheduleRotation);
+      reducedMotion.removeEventListener("change", scheduleRotation);
+    };
+  }, [activeIdx, isPaused, isHovered, hasKeyboardFocus]);
 
   useGSAP(
     () => {
@@ -107,17 +138,6 @@ export function ProductsHero() {
           scrub: true,
         },
       });
-
-      gsap.to(".ph-peacock", {
-        yPercent: 10,
-        ease: "none",
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
     },
     { scope: heroRef }
   );
@@ -127,20 +147,6 @@ export function ProductsHero() {
       ref={heroRef}
       className="relative overflow-hidden bg-brand-cream text-light-on-surface pt-14 pb-20 sm:pt-18 sm:pb-24 lg:pt-20 lg:pb-28 border-b border-light-outline-variant/55"
     >
-      {/* Subtle peacock watermark continuity from Home Hero */}
-      <div
-        aria-hidden="true"
-        className="ph-peacock pointer-events-none select-none absolute -top-6 -right-14 lg:-right-6 w-[360px] sm:w-[460px] lg:w-[560px] opacity-[0.14] z-0"
-      >
-        <Image
-          src={COMMON_IMAGES.heroPeacockBg}
-          alt=""
-          width={924}
-          height={676}
-          className="w-full h-auto object-contain"
-        />
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
         {/* Left Asymmetric Editorial Copy */}
         <div className="lg:col-span-6 flex flex-col gap-6">
@@ -210,19 +216,40 @@ export function ProductsHero() {
         </div>
 
         {/* Right Layered Packaging Frame with Interactive Switcher */}
-        <div className="lg:col-span-6 relative">
+        <div
+          className="lg:col-span-6 relative"
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") setIsHovered(true);
+          }}
+          onPointerLeave={() => setIsHovered(false)}
+          onPointerDown={() => setHasKeyboardFocus(false)}
+          onFocus={(event) => setHasKeyboardFocus(event.target.matches(":focus-visible"))}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHasKeyboardFocus(false);
+          }}
+        >
           <div className="relative max-w-[560px] mx-auto lg:ml-auto lg:mr-0">
             {/* Primary Frame */}
             <div className="ph-media-frame relative aspect-[4/4] w-full overflow-hidden rounded-[12px] border border-light-outline-variant/65 bg-light-surface-container-low shadow-[0_24px_54px_rgba(20,59,39,0.09)]">
-              <Image
-                key={activeProduct.id}
-                src={activeProduct.image}
-                alt={activeProduct.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 560px"
-                className="ph-media-img object-cover transition-opacity duration-500"
-              />
+              {HERO_FEATURED_PRODUCTS.map((product, index) => (
+                <div
+                  key={product.id}
+                  aria-hidden={index !== activeIdx}
+                  className={`absolute inset-0 transition-opacity duration-500 motion-reduce:transition-none ${
+                    index === activeIdx ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <Image
+                    src={product.image}
+                    alt={product.imageAlt}
+                    fill
+                    loading={index === 0 ? "eager" : "lazy"}
+                    fetchPriority={index === 0 ? "high" : "low"}
+                    sizes="(max-width: 1023px) min(100vw, 560px), 560px"
+                    className="ph-media-img object-cover"
+                  />
+                </div>
+              ))}
             </div>
 
             {/* Subtle layered secondary thumbnail plate */}
@@ -231,11 +258,7 @@ export function ProductsHero() {
               className="ph-floating-accent hidden sm:block absolute -bottom-7 -left-8 w-36 h-28 rounded-[8px] overflow-hidden border-2 border-brand-cream shadow-[0_14px_30px_rgba(20,59,39,0.14)] bg-light-surface-container"
             >
               <Image
-                src={
-                  PRODUCTS_CATALOG[
-                    HERO_FEATURED_INDICES[(activeIdx + 1) % HERO_FEATURED_INDICES.length]
-                  ].image
-                }
+                src={nextProduct.image}
                 alt=""
                 fill
                 sizes="144px"
@@ -257,15 +280,14 @@ export function ProductsHero() {
                 role="group"
                 aria-label="Preview featured categories"
               >
-                {HERO_FEATURED_INDICES.map((catalogIndex, idx) => {
-                  const p = PRODUCTS_CATALOG[catalogIndex];
+                {HERO_FEATURED_PRODUCTS.map((product, idx) => {
                   const isActive = idx === activeIdx;
                   return (
                     <button
-                      key={p.id}
+                      key={product.id}
                       type="button"
                       onClick={() => setActiveIdx(idx)}
-                      aria-label={`Preview ${p.name}`}
+                      aria-label={`Preview ${product.name}`}
                       aria-pressed={isActive}
                       className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                         isActive
@@ -275,6 +297,14 @@ export function ProductsHero() {
                     />
                   );
                 })}
+                <button
+                  type="button"
+                  onClick={() => setIsPaused((paused) => !paused)}
+                  aria-label={isPaused ? "Resume automatic previews" : "Pause automatic previews"}
+                  className="inline-flex size-6 items-center justify-center rounded-full text-light-primary hover:bg-light-secondary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary motion-reduce:hidden"
+                >
+                  {isPaused ? <Play size={13} aria-hidden="true" /> : <Pause size={13} aria-hidden="true" />}
+                </button>
               </div>
             </div>
           </div>
