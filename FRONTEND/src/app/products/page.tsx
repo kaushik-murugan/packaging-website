@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { PRODUCT_CATEGORIES } from "@/lib/constants/site";
+import { BRAND_CONTENT, PAGE_TITLES } from "@/lib/constants/content";
+import { ProductsPageView } from "@/components/products/ProductsPageView";
 
 export const metadata: Metadata = {
-  title: "Products",
+  title: PAGE_TITLES.products,
+  description: `Explore all 8 custom packaging categories from ${BRAND_CONTENT.name}, Sivakasi — Food & Sweet Boxes, Micro-Flute Boxes, Ice Cream Boxes, Mono Cartons, Paper Bags, Tag Cards, Rigid Boxes, and Cake Boxes.`,
 };
 
-// Placeholder for Products page — design will be added later
 export default function ProductsPage() {
-  return (
-    <section>
-      <h1>Products</h1>
-      <ul>
-        {PRODUCT_CATEGORIES.map((category) => (
-          <li key={category.id}>
-            <Link href={`/products/${category.slug}`}>{category.name}</Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
+  return <ProductsPageView />;
 }

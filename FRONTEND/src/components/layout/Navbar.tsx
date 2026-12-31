@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Menu, Phone, X } from "lucide-react";
 import { MAIN_NAV_ITEMS } from "@/lib/constants/site";
 import { BRAND_CONTENT } from "@/lib/constants/content";
+import { COMMON_IMAGES } from "@/lib/constants/images";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -22,7 +23,7 @@ export function Navbar() {
           className="flex items-center gap-2 sm:gap-2.5 shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
         >
           <Image
-            src="/images/common/uniq-printers-logo.png"
+            src={COMMON_IMAGES.logo}
             alt={BRAND_CONTENT.logoAlt}
             width={48}
             height={48}

@@ -4,31 +4,50 @@
 > - `PROJECT_PROGRESS.md` = overall project roadmap, setup, versions, and session history.
 > - `CURRENT_TASK.md` = active task focus, files in play, decisions, and immediate next steps.
 
-**Last Updated:** 2026-12-30  
-**Status:** Ready for Next Frontend Section / Page  
+**Last Updated:** 2026-12-31
+
+**Status:** Products catalog updated to a uniform, responsive grid. Removed the hero peacock watermark.
 
 ---
 
 ## 1. Active Task Focus
-- **Completed Recently:**
-  - Home Page (`/`): `AnnouncementBar`, `Navbar`, `HeroSection` (50/50 split, transparent peacock watermark + transparent boxes cutout, GSAP reveal synced to `LoadingScreen`), and `AboutPreview` (`WELCOME TO UNIQ PRINTERS — Quality You Can Trust.` with `"Learn More →"` to `/about`).
-  - About Us Page (`/about`): GSAP ScrollTrigger storytelling (`Introduction → Our Story → Print / Package / Protect / Deliver → Our Foundation → Contact CTA`), using distinct copy from `ABOUT_CONTENT` in `src/lib/constants/content.ts`.
-  - Removed the sub-pixel green line below the wavy SVG transition in both `AboutPreview.tsx` and `AboutStory.tsx`.
-- **Awaiting Next Instruction:** Choose the next section/page to design and build (e.g., **Products (8 categories)**, **Services**, **Infrastructure**, **Certificate**, **Contact**, or **Quote Cart / RFQ**).
+- **Completed This Task:**
+  - Balanced the mobile footer with side-by-side Quick Links and Products, a centered brand block, and a full-width contact row.
+  - The Products hero advances every three seconds and wraps from the last image to the first, including after a visitor taps a carousel dot. Keyboard focus pauses the loop.
+  - Removed the transparent peacock from the Products hero while preserving the artwork in Start Your Project.
+  - Matched the supplied catalog reference with four equal-width desktop cards per row, consistent image proportions, and compact card spacing. The existing card hover animations and filter transitions remain in use.
+  - Fixed the Featured Collection scroll reveal after catalog filter changes. The scroll triggers now measure the filtered layout. Verified all four filters and the Featured Collection reveal in desktop Chrome.
+  - Added automatic rotation with a crossfade to the four featured images in the `/products` hero. The existing dots still select a category directly, and the pause button, hover, keyboard focus, and reduced-motion preference control autoplay.
+  - Extracted the 8 cohesive product studio images from `uniq_products.html` sprite sheet into `FRONTEND/public/images/products/` (`food-sweet-boxes.jpg`, `micro-flute-boxes.jpg`, `ice-cream-boxes.jpg`, `mono-cartons.jpg`, `paper-bags.jpg`, `tag-cards.jpg`, `rigid-boxes.jpg`, `cake-boxes.jpg`).
+  - Generated 3 widescreen editorial studio photos into `FRONTEND/public/images/products/` (`products-preview-cluster.jpg`, `featured-packaging-banner.jpg`, `custom-packaging-studio.jpg`).
+  - Created centralized image registry `FRONTEND/src/lib/constants/images.ts` (`COMMON_IMAGES`, `ABOUT_IMAGES`, `PRODUCT_IMAGES`, `PRODUCTS_PAGE_IMAGES`) and migrated `Navbar`, `HeroSection`, `content.ts` (`ABOUT_CONTENT`), `Footer`, and all Products components to use it — zero hardcoded image paths.
+  - Created data-driven 8-category catalog `FRONTEND/src/lib/constants/products.ts` (`PRODUCTS_CATALOG`, `PRODUCT_FILTERS`, `HOME_PREVIEW_PRODUCT_SLUGS`) with multi-category filter groups (`All Products`, `Food Packaging`, `Retail Packaging`, `Premium Packaging`). Strictly factual — NO invented GSMs, MOQs, certifications, or consumer pricing.
+  - Added `HOME_PRODUCTS_PREVIEW_CONTENT`, `PRODUCTS_PAGE_CONTENT`, and `FOOTER_CONTENT` to `FRONTEND/src/lib/constants/content.ts`.
+  - Registered `Flip` plugin in `FRONTEND/src/lib/gsap.ts`.
+  - Built reusable `MagneticButton` (`src/components/common/MagneticButton.tsx`), Home `ProductsPreview` (`src/components/home/ProductsPreview.tsx`), `ProductCard`, `ProductsCatalog` (GSAP Flip filtering + asymmetric 3-column desktop grid), `FeaturedShowcase`, `CustomPackagingSection`, `ProductsFinalCta`, `ProductsPageView`, `ProductDetailView` (interactive gallery, overview, applications, characteristics, customization options, industries, related products), `QuotationForm` (Zod 4 validated, strictly honest backend connection — never fakes success), and upgraded `Footer`.
+  - Wired `/`, `/products`, `/products/[category]` (static params for all 8 slugs + `notFound()` guard), and `/quote` (pre-selects `?category=`).
+- **Awaiting Next Instruction:** Next frontend section/page (**Services**, **Infrastructure**, **Certificate**, **Contact**) or backend endpoint wiring (`POST /api/quotes`).
 
 ---
 
 ## 2. Key Files Currently in Play
-- `FRONTEND/src/lib/constants/content.ts` — Centralized text constants (`BRAND_CONTENT`, `ANNOUNCEMENT_CONTENT`, `HOME_CONTENT`, `ABOUT_PREVIEW_CONTENT`, `ABOUT_CONTENT`, `COMPANY_CAPABILITIES`, `PAGE_TITLES`).
-- `FRONTEND/src/lib/constants/site.ts` — Navigation items (`MAIN_NAV_ITEMS`) & 8 product categories (`PRODUCT_CATEGORIES`).
-- `FRONTEND/src/app/page.tsx` — Home page (`HeroSection` + `AboutPreview`).
-- `FRONTEND/src/components/home/HeroSection.tsx` — Uses `/images/common/hero-peacock-bg.png` and `/images/common/hero-boxes-showcase.png`.
-- `FRONTEND/src/components/home/AboutPreview.tsx` — Home scroll preview linking to `/about`.
-- `FRONTEND/src/components/about/AboutStory.tsx` — Full `/about` storytelling page using `/images/about/step-01-print.jpg` through `step-04-deliver.jpg`.
+- `FRONTEND/src/lib/constants/images.ts` — Centralized image paths (swap paths here once client sends final photos).
+- `FRONTEND/src/lib/constants/products.ts` — Data-driven 8-category catalog & multi-group filter logic.
+- `FRONTEND/src/lib/constants/content.ts` — All centralized copy constants.
+- `FRONTEND/src/lib/schemas/quote.ts` — Added `b2bEnquirySchema` matching prompt's exact B2B form fields.
+- `FRONTEND/src/lib/gsap.ts` — Registers `ScrollTrigger`, `Flip`, and `useGSAP`.
+- `FRONTEND/src/components/home/ProductsPreview.tsx` — Home page packaging preview matching reference layout.
+- `FRONTEND/src/components/products/ProductsHero.tsx` — Featured image rotation and manual category previews.
+- `FRONTEND/src/components/products/*` — `ProductsHero`, `ProductCard`, `ProductsCatalog`, `FeaturedShowcase`, `CustomPackagingSection`, `ProductsFinalCta`, `ProductsPageView`, `ProductDetailView`.
+- `FRONTEND/src/components/quote/QuotationForm.tsx` — Honest B2B quotation enquiry form (`NEXT_PUBLIC_API_URL/api/quotes`).
+- `FRONTEND/src/components/common/MagneticButton.tsx` — Subtle cursor-magnetic CTA wrapper (`prefers-reduced-motion` & touch safe).
+- `FRONTEND/src/components/layout/Footer.tsx` — Branded Sivakasi footer using constants.
 
 ---
 
 ## 3. Immediate Next Steps
-- [ ] Confirm which page/section to build next (**Products**, **Services**, **Infrastructure**, **Certificate**, **Contact**, or **Quote**).
-- [ ] Keep all copy in `FRONTEND/src/lib/constants/content.ts` and maintain responsive + GSAP `prefers-reduced-motion` standards.
-- [ ] Update both `CURRENT_TASK.md` and `PROJECT_PROGRESS.md` after major changes or task completion.
+- [ ] Replace the demo Instagram homepage URL in `BRAND_CONTENT.instagramHref` with the official profile URL.
+- [ ] Review `/`, `/products`, `/products/cake-boxes` (and other 7 slugs), and `/quote` in browser (`cd FRONTEND; npm run dev`).
+- [ ] Choose the next page to design (**Services**, **Infrastructure**, **Certificate**, or **Contact**).
+- [ ] Replace placeholder/generated images in `FRONTEND/src/lib/constants/images.ts` when final company photography arrives.
+- [ ] Wire `NEXT_PUBLIC_API_URL` once Member B exposes `POST /api/quotes` in `BACKEND/`.

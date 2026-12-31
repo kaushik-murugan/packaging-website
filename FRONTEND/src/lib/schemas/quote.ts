@@ -29,5 +29,27 @@ export const quoteRequestSchema = z.object({
   items: z.array(quoteItemSchema).min(1, "Add at least one box item"),
 });
 
+/**
+ * B2B Quotation Enquiry Form Schema (Products & /quote pages).
+ * Only essential contact fields + product category are mandatory.
+ */
+export const b2bEnquirySchema = z.object({
+  fullName: z.string().trim().min(2, "Full name is required"),
+  companyName: z.string().trim().min(2, "Company name is required"),
+  businessEmail: z.string().trim().email("Enter a valid business email"),
+  phoneNumber: z
+    .string()
+    .trim()
+    .min(8, "Enter a valid phone number")
+    .max(20, "Phone number is too long"),
+  productCategory: z.string().trim().min(1, "Select a product category"),
+  requiredQuantity: z.string().trim().optional(),
+  packagingDimensions: z.string().trim().optional(),
+  materialPreference: z.string().trim().optional(),
+  printingRequirements: z.string().trim().optional(),
+  additionalRequirements: z.string().trim().optional(),
+});
+
 export type QuoteRequestInput = z.infer<typeof quoteRequestSchema>;
 export type QuoteItemInput = z.infer<typeof quoteItemSchema>;
+export type B2BEnquiryInput = z.infer<typeof b2bEnquirySchema>;
