@@ -272,3 +272,4 @@ npm run build
 | `2026-12-31` | Reworked the mobile footer into two link columns with full-width brand and contact blocks. |
 | `2026-12-31` | Refined all eight product category pages with a scroll-linked gallery zoom, fluid typography, and simpler detail layouts. |
 | `2026-12-31` | Redesigned the category details around the brand palette and category photography, with separate treatments for applications, characteristics, customization, and industries. |
+| `2026-12-31` | Adapted the product references into a gallery paired with a preselected quote form and a numbered order process. Completed the six-chapter About narrative with pinning, masks, color transitions, and reduced-motion support. |

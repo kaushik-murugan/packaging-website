@@ -97,7 +97,7 @@ export const ABOUT_CONTENT = {
     scrollHint: "Scroll to explore our story",
   },
   story: {
-    eyebrow: "WHY UNIQ PRINTERS",
+    eyebrow: "OUR STORY",
     statementWords: [
       { text: "From", highlight: false },
       { text: "first", highlight: false },
@@ -178,10 +178,10 @@ export const ABOUT_CONTENT = {
     ],
   },
   values: {
-    eyebrow: "OUR FOUNDATION",
+    eyebrow: "OUR VALUES",
     title: "Driven by purpose and precision.",
     subtitle:
-      "The mission, vision, and commitment that shape every partnership we build at UNIQ PRINTERS.",
+      "The standards we bring to each print run, packaging brief, and client relationship.",
     items: [
       {
         index: "01",
@@ -191,27 +191,28 @@ export const ABOUT_CONTENT = {
       },
       {
         index: "02",
-        title: "Our Vision",
-        description:
-          "To become a leading printing and packaging company recognized for creativity, quality, innovation, and customer satisfaction.",
-      },
-      {
-        index: "03",
         title: "Our Commitment",
         description:
           "Every project we undertake is treated with the highest level of care and attention to detail. We are committed to delivering products that exceed expectations and contribute to our clients' success.",
       },
     ],
   },
+  vision: {
+    eyebrow: "OUR VISION",
+    title: "Better packaging for brands in motion.",
+    description:
+      "We want to be the printing and packaging partner businesses turn to as they grow. That means pairing practical structures with expressive print and bringing the same care to the next run as we did to the first.",
+    imageAlt: "A worktable with sample packaging, printed designs, and material swatches",
+  },
   cta: {
-    eyebrow: "LET'S CREATE SOMETHING GREAT TOGETHER",
+    eyebrow: "CONTACT",
     title: "Your trusted printing partner.",
     description:
       "Whether you are launching a new product, promoting your business, or enhancing your brand through premium packaging, reach out to our Sivakasi team for a tailored quotation.",
     primaryCtaLabel: "Get Quote",
     primaryCtaHref: "/quote",
-    secondaryCtaLabel: "Explore Products",
-    secondaryCtaHref: "/products",
+    secondaryCtaLabel: "Contact Our Team",
+    secondaryCtaHref: "/contact",
   },
 } as const;
 
@@ -351,6 +352,13 @@ export const PRODUCTS_PAGE_CONTENT = {
       "Tailor these parameters to match your product requirements. Final specifications are confirmed during quotation.",
     industriesTitle: "Industries & Applications",
     relatedTitle: "Related Categories",
+    orderProcessTitle: "From enquiry to production",
+    orderSteps: [
+      { title: "Choose your packaging", description: "Start with the format that fits your product and where it will be sold, shipped, or gifted." },
+      { title: "Share your requirements", description: "Send your estimated quantity, dimensions, print preferences, and any reference artwork you have." },
+      { title: "Review your quotation", description: "Confirm the structure, materials, and print details with our team before approving the quote and artwork." },
+      { title: "Approve for production", description: "Once the specifications and artwork are agreed, your order can move to printing and production." },
+    ],
     requestQuoteLabel: "Request Custom Quote",
     customNote:
       "No fixed off-the-shelf pricing — every quotation is tailored to your dimensions, materials, print requirements, and quantity.",

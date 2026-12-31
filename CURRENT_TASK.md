@@ -6,12 +6,14 @@
 
 **Last Updated:** 2026-12-31
 
-**Status:** Product category pages use a revised gallery layout, typography, and restrained scroll motion.
+**Status:** Product categories use the reference-inspired gallery, quote form, and order process. The About page now has six scroll-driven chapters.
 
 ---
 
 ## 1. Active Task Focus
 - **Completed This Task:**
+  - Paired the category photo gallery with a preselected quotation form, added a numbered order process, and linked the product information sections from a compact navigation row.
+  - Expanded About into Introduction, Our Story, Our Expertise, Our Values, Our Vision, and Contact. Refined the desktop pin, typography reveal, photo masks, scroll-linked parallax, and green transition, with reduced-motion support.
   - Restyled the category details with a cream applications panel, a forest-green characteristics panel with category photography, a customization grid, and a pale green industries band.
   - Refined the shared category template with a scroll-linked gallery zoom, light section reveals, and reduced-motion support. Replaced repeated badges and cards with clearer typographic hierarchy and ruled lists.
   - Balanced the mobile footer with side-by-side Quick Links and Products, a centered brand block, and a full-width contact row.

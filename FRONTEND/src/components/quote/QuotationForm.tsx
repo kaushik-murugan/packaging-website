@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 interface QuotationFormProps {
   defaultCategorySlug?: string;
   compact?: boolean;
+  inline?: boolean;
 }
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
@@ -34,6 +35,7 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 export function QuotationForm({
   defaultCategorySlug,
   compact = false,
+  inline = false,
 }: QuotationFormProps) {
   const defaultProduct = PRODUCTS_CATALOG.find(
     (item) => item.slug === defaultCategorySlug
@@ -105,23 +107,26 @@ export function QuotationForm({
     }
   }
 
-  const inputClass =
-    "w-full px-3.5 py-2.5 rounded-[6px] bg-light-surface-container-lowest border border-light-outline-variant/85 font-body text-[14.5px] text-light-on-surface placeholder:text-light-on-surface-variant/65 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors";
+  const inputClass = cn(
+    "w-full min-w-0 rounded-[6px] border border-light-outline-variant/85 px-3.5 py-2.5 font-body text-[14.5px] text-light-on-surface placeholder:text-light-on-surface-variant/65 focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 outline-none transition-colors",
+    inline ? "bg-light-surface-container-low" : "bg-light-surface-container-lowest"
+  );
   const labelClass =
     "font-label text-[13.5px] font-semibold text-light-on-surface";
   const errorClass = "font-body text-[12.5px] text-light-error mt-0.5";
+  const OptionalFields = inline ? "details" : "div";
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
       className={cn(
-        "rounded-[12px] bg-light-surface-container-lowest border border-light-outline-variant/65 flex flex-col gap-6",
-        compact ? "p-6 sm:p-8" : "p-6 sm:p-10"
+        "rounded-[12px] bg-light-surface-container-lowest border border-light-outline-variant/65 flex flex-col",
+        inline ? "gap-4 p-4 sm:p-5" : cn("gap-6", compact ? "p-6 sm:p-8" : "p-6 sm:p-10")
       )}
     >
       {/* Essential Mandatory Fields */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <div className={cn("grid grid-cols-1 sm:grid-cols-2", inline ? "gap-3" : "gap-5")}>
         <label className="flex flex-col gap-1.5">
           <span className={labelClass}>
             Full Name <span className="text-light-error">*</span>
@@ -194,7 +199,7 @@ export function QuotationForm({
       </div>
 
       {/* Packaging Details */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2 border-t border-light-outline-variant/45">
+      <div className={cn("grid grid-cols-1 sm:grid-cols-2", inline ? "gap-3" : "gap-5 border-t border-light-outline-variant/45 pt-2")}>
         <label className="flex flex-col gap-1.5">
           <span className={labelClass}>
             Product Category <span className="text-light-error">*</span>
@@ -228,37 +233,7 @@ export function QuotationForm({
             {...register("requiredQuantity")}
           />
         </label>
-
-        <label className="flex flex-col gap-1.5">
-          <span className={labelClass}>Packaging Dimensions</span>
-          <input
-            type="text"
-            placeholder="L × W × H (optional)"
-            className={inputClass}
-            {...register("packagingDimensions")}
-          />
-        </label>
-
-        <label className="flex flex-col gap-1.5">
-          <span className={labelClass}>Material Preference</span>
-          <input
-            type="text"
-            placeholder="e.g. Kraft, Ivory, Corrugated, or advise me"
-            className={inputClass}
-            {...register("materialPreference")}
-          />
-        </label>
       </div>
-
-      <label className="flex flex-col gap-1.5">
-        <span className={labelClass}>Printing Requirements</span>
-        <input
-          type="text"
-          placeholder="e.g. Offset, UV, single/multi-color, interior print (optional)"
-          className={inputClass}
-          {...register("printingRequirements")}
-        />
-      </label>
 
       <label className="flex flex-col gap-1.5">
         <span className={labelClass}>Additional Requirements</span>
@@ -270,35 +245,73 @@ export function QuotationForm({
         />
       </label>
 
-      {/* Optional Reference Design Upload */}
-      <div className="flex flex-col gap-2">
-        <span className={labelClass}>Upload Reference Design (optional)</span>
-        <label className="flex items-center justify-between gap-4 px-4 py-3 rounded-[6px] border border-dashed border-light-outline-variant hover:border-light-primary bg-light-surface-container-low/55 cursor-pointer transition-colors">
-          <div className="flex items-center gap-3 min-w-0">
-            <Upload
-              className="w-4 h-4 text-light-primary shrink-0"
-              aria-hidden="true"
+      <OptionalFields>
+        {inline && (
+          <summary className="cursor-pointer rounded py-1 font-label text-sm font-semibold text-light-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            Add dimensions, print details, or artwork
+          </summary>
+        )}
+        <div className={cn("grid grid-cols-1 sm:grid-cols-2", inline ? "mt-3 gap-3" : "gap-5")}>
+          <label className="flex flex-col gap-1.5">
+            <span className={labelClass}>Packaging Dimensions</span>
+            <input
+              type="text"
+              placeholder="L × W × H (optional)"
+              className={inputClass}
+              {...register("packagingDimensions")}
             />
-            <span className="font-body text-[13.5px] text-light-on-surface-variant truncate">
-              {selectedFile
-                ? selectedFile.name
-                : "Attach PDF, AI, PNG, or JPG reference artwork"}
-            </span>
+          </label>
+
+          <label className="flex flex-col gap-1.5">
+            <span className={labelClass}>Material Preference</span>
+            <input
+              type="text"
+              placeholder="e.g. Kraft, Ivory, Corrugated, or advise me"
+              className={inputClass}
+              {...register("materialPreference")}
+            />
+          </label>
+          <label className="flex flex-col gap-1.5 sm:col-span-2">
+            <span className={labelClass}>Printing Requirements</span>
+            <input
+              type="text"
+              placeholder="e.g. Offset, UV, single/multi-color, interior print (optional)"
+              className={inputClass}
+              {...register("printingRequirements")}
+            />
+          </label>
+
+          {/* Optional Reference Design Upload */}
+          <div className="flex flex-col gap-2 sm:col-span-2">
+            <span className={labelClass}>Upload Reference Design (optional)</span>
+            <label className="flex items-center justify-between gap-4 px-4 py-3 rounded-[6px] border border-dashed border-light-outline-variant hover:border-light-primary bg-light-surface-container-low/55 cursor-pointer transition-colors">
+              <div className="flex items-center gap-3 min-w-0">
+                <Upload
+                  className="w-4 h-4 text-light-primary shrink-0"
+                  aria-hidden="true"
+                />
+                <span className="font-body text-[13.5px] text-light-on-surface-variant truncate">
+                  {selectedFile
+                    ? selectedFile.name
+                    : "Attach PDF, AI, PNG, or JPG reference artwork"}
+                </span>
+              </div>
+              <span className="font-label text-[12.5px] font-semibold text-light-primary shrink-0">
+                Browse
+              </span>
+              <input
+                type="file"
+                accept=".pdf,.ai,.eps,.png,.jpg,.jpeg"
+                className="sr-only"
+                onChange={(event) => {
+                  const file = event.target.files?.[0] ?? null;
+                  setSelectedFile(file);
+                }}
+              />
+            </label>
           </div>
-          <span className="font-label text-[12.5px] font-semibold text-light-primary shrink-0">
-            Browse
-          </span>
-          <input
-            type="file"
-            accept=".pdf,.ai,.eps,.png,.jpg,.jpeg"
-            className="sr-only"
-            onChange={(event) => {
-              const file = event.target.files?.[0] ?? null;
-              setSelectedFile(file);
-            }}
-          />
-        </label>
-      </div>
+        </div>
+      </OptionalFields>
 
       {/* Feedback Banner */}
       {submitState.status === "success" && (
@@ -355,7 +368,7 @@ export function QuotationForm({
       )}
 
       {/* Submit Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+      <div className={cn("flex flex-col justify-between gap-3 pt-2", !inline && "sm:flex-row sm:items-center sm:gap-4")}>
         <button
           type="submit"
           disabled={submitState.status === "submitting"}
