@@ -270,3 +270,5 @@ npm run build
 | `2026-12-31` | Fixed Products hero autoplay so tapping a carousel dot resumes the loop. |
 | `2026-12-31` | Set the Products hero carousel to advance every three seconds. |
 | `2026-12-31` | Reworked the mobile footer into two link columns with full-width brand and contact blocks. |
+| `2026-12-31` | Refined all eight product category pages with a scroll-linked gallery zoom, fluid typography, and simpler detail layouts. |
+| `2026-12-31` | Redesigned the category details around the brand palette and category photography, with separate treatments for applications, characteristics, customization, and industries. |

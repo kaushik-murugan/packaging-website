@@ -6,12 +6,14 @@
 
 **Last Updated:** 2026-12-31
 
-**Status:** Products catalog updated to a uniform, responsive grid. Removed the hero peacock watermark.
+**Status:** Product category pages use a revised gallery layout, typography, and restrained scroll motion.
 
 ---
 
 ## 1. Active Task Focus
 - **Completed This Task:**
+  - Restyled the category details with a cream applications panel, a forest-green characteristics panel with category photography, a customization grid, and a pale green industries band.
+  - Refined the shared category template with a scroll-linked gallery zoom, light section reveals, and reduced-motion support. Replaced repeated badges and cards with clearer typographic hierarchy and ruled lists.
   - Balanced the mobile footer with side-by-side Quick Links and Products, a centered brand block, and a full-width contact row.
   - The Products hero advances every three seconds and wraps from the last image to the first, including after a visitor taps a carousel dot. Keyboard focus pauses the loop.
   - Removed the transparent peacock from the Products hero while preserving the artwork in Start Your Project.
