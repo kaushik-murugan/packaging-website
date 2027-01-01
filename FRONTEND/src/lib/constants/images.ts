@@ -37,3 +37,14 @@ export const PRODUCTS_PAGE_IMAGES = {
 export const CERTIFICATE_IMAGES = {
   archivePlaceholder: null,
 } as const;
+
+export const INFRASTRUCTURE_IMAGES = {
+  heroProductionFloor: "/images/products/custom-packaging-studio.jpg",
+  environmentMain: "/images/products/featured-packaging-banner.jpg",
+  environmentDetail: "/images/about/step-01-print.jpg",
+  printingMachinery: "/images/about/step-01-print.jpg",
+  packagingProduction: "/images/about/step-02-package.jpg",
+  materialHandling: "/images/about/step-03-protect.jpg",
+  finishedPackaging: "/images/products/rigid-boxes.jpg",
+  productionDetails: "/images/about/step-04-deliver.jpg",
+} as const;

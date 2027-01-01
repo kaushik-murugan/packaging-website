@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
+import { InfrastructurePageView } from "@/components/infrastructure/InfrastructurePageView";
 
 export const metadata: Metadata = {
-  title: "Infrastructure",
+  title: "Infrastructure & Manufacturing",
 };
 
-// Placeholder for Infrastructure page — design will be added later
 export default function InfrastructurePage() {
-  return (
-    <section>
-      <h1>Infrastructure</h1>
-    </section>
-  );
+  return <InfrastructurePageView />;
 }

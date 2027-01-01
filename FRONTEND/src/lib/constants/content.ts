@@ -1,4 +1,7 @@
-import { ABOUT_IMAGES } from "@/lib/constants/images";
+import {
+  ABOUT_IMAGES,
+  INFRASTRUCTURE_IMAGES,
+} from "@/lib/constants/images";
 
 /**
  * Centralized text & copy constants for UNIQ PRINTERS.
@@ -519,4 +522,143 @@ export const CERTIFICATE_PAGE_CONTENT = {
       previewIcon: "quality",
     },
   ] satisfies CertificateArchiveRecord[],
+} as const;
+
+export interface InfrastructureGalleryEntry {
+  id: "01" | "02" | "03" | "04" | "05" | "06";
+  title: string;
+  description: string;
+  alt: string;
+  image: string;
+  layout: "wide" | "short" | "full" | "half";
+}
+
+export interface InfrastructureQualityPrinciple {
+  id: "01" | "02" | "03";
+  title: string;
+  description: string;
+}
+
+export const INFRASTRUCTURE_PAGE_CONTENT = {
+  hero: {
+    eyebrow: "OUR INFRASTRUCTURE",
+    label: "UNIQ PRINTERS / MANUFACTURING & PRODUCTION",
+    titlePrefix: "Where Precision Meets",
+    titleEmphasis: "Production.",
+    description:
+      "Behind every finished package is a carefully coordinated process of printing, manufacturing and craftsmanship. Step inside the environment where our packaging solutions take shape.",
+    locationLabel: "SIVAKASI, INDIA · INSIDE THE MAKING",
+    imageLabel:
+      "ILLUSTRATIVE PLACEHOLDER · PRINTING & PACKAGING FLOOR",
+  },
+  productionDiscipline: {
+    eyebrow: "PRODUCTION DISCIPLINE",
+    description:
+      "Coordinated offset printing, UV finishing, and custom box manufacturing arranged for clean, repeatable B2B workflows.",
+    capabilities: [
+      { id: "01", title: "Offset & UV Print" },
+      { id: "02", title: "Box Manufacturing" },
+      { id: "03", title: "Finishing Craft" },
+    ],
+  },
+  environment: {
+    eyebrow: "BUILT FOR PRODUCTION",
+    title: "A Space Where Every Detail Matters.",
+    description:
+      "Our manufacturing environment brings together printing operations, packaging processes and hands-on craftsmanship to support the varied requirements of business customers.",
+    figureOne: "FIG 01 — PRODUCTION ENVIRONMENT OVERVIEW",
+    figureTwo:
+      "FIG 02 — PRINTING & FINISHING OPERATION DETAIL (PLACEHOLDER)",
+  },
+  documentary: {
+    eyebrow: "FACILITY DOCUMENTARY",
+    title: "A Closer Look at the Facility",
+    label:
+      "ILLUSTRATIVE PLACEHOLDER PHOTOGRAPHY · ACTUAL FACILITY PHOTOS PENDING",
+  },
+  quality: {
+    eyebrow: "QUALITY APPROACH",
+    title: "Precision Is Built Into the Process.",
+    description:
+      "Reliable packaging begins with careful preparation and attention throughout production. Our approach focuses on maintaining consistency across printing, packaging and finishing operations.",
+  },
+  closingCta: {
+    eyebrow: "WORK WITH US",
+    title: "Let's Build Something That Represents Your Brand.",
+    description:
+      "Explore our printing and packaging capabilities and discuss your next business requirement with our team.",
+    label: "Get a Quote",
+    href: "/quote",
+  },
+  gallery: [
+    {
+      id: "01",
+      title: "Printing Floor",
+      description: "Placeholder — Pressroom overview",
+      alt: "Illustrative printing floor placeholder",
+      image: INFRASTRUCTURE_IMAGES.heroProductionFloor,
+      layout: "wide",
+    },
+    {
+      id: "02",
+      title: "Printing Machinery",
+      description: "Placeholder",
+      alt: "Illustrative printing machinery placeholder",
+      image: INFRASTRUCTURE_IMAGES.printingMachinery,
+      layout: "short",
+    },
+    {
+      id: "03",
+      title: "Packaging Production",
+      description: "Placeholder",
+      alt: "Illustrative packaging production placeholder",
+      image: INFRASTRUCTURE_IMAGES.packagingProduction,
+      layout: "short",
+    },
+    {
+      id: "04",
+      title: "Material Handling & Paperboard Storage",
+      description:
+        "Illustrative placeholder — Actual Sivakasi facility photography pending",
+      alt: "Illustrative material handling and paperboard storage placeholder",
+      image: INFRASTRUCTURE_IMAGES.materialHandling,
+      layout: "full",
+    },
+    {
+      id: "05",
+      title: "Finished Packaging",
+      description: "Placeholder — Printed cartons & collateral",
+      alt: "Illustrative finished packaging placeholder",
+      image: INFRASTRUCTURE_IMAGES.finishedPackaging,
+      layout: "half",
+    },
+    {
+      id: "06",
+      title: "Production Details",
+      description: "Placeholder — Dispatch staging",
+      alt: "Illustrative production dispatch staging placeholder",
+      image: INFRASTRUCTURE_IMAGES.productionDetails,
+      layout: "half",
+    },
+  ] satisfies InfrastructureGalleryEntry[],
+  qualityPrinciples: [
+    {
+      id: "01",
+      title: "Print Consistency",
+      description:
+        "Careful colour and registration preparation across offset and UV print runs for clean brand continuity.",
+    },
+    {
+      id: "02",
+      title: "Production Attention",
+      description:
+        "Disciplined handling of paperboard, die-lines, and structural folds across every stage of conversion.",
+    },
+    {
+      id: "03",
+      title: "Finishing Quality",
+      description:
+        "Clean edges, tactile coatings, and secure packing before finished orders leave the floor.",
+    },
+  ] satisfies InfrastructureQualityPrinciple[],
 } as const;

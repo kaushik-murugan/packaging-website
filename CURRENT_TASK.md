@@ -4,14 +4,20 @@
 > - `PROJECT_PROGRESS.md` = overall project roadmap, setup, versions, and session history.
 > - `CURRENT_TASK.md` = active task focus, files in play, decisions, and immediate next steps.
 
-**Last Updated:** 2026-12-31
+**Last Updated:** 2027-01-01
 
-**Status:** Certificate archive page and global homepage-footer Contact navigation completed and browser-validated.
+**Status:** Infrastructure page implementation completed and browser-validated on the `infrastructure` branch.
 
 ---
 
 ## 1. Active Task Focus
 - **Completed This Task:**
+  - Implemented the finalized `/infrastructure` route from the approved Stitch reference with the immersive hero, built-for-production editorial section, six-entry asymmetric facility documentary gallery, quality approach band, and forest/cream closing CTA.
+  - Centralized Infrastructure copy and gallery/quality data in `FRONTEND/src/lib/constants/content.ts`; centralized all replaceable Infrastructure image paths in `FRONTEND/src/lib/constants/images.ts`.
+  - Used existing local UNIQ/packaging and process imagery only as clearly labelled illustrative placeholders. No unverified factory claims, stock-image attribution, machinery models, capacity, staff counts, or certifications were added.
+  - Added restrained GSAP text/image reveals with `prefers-reduced-motion` support and responsive 1440/1280/768/390/375 layouts.
+  - Verified `/infrastructure` in browser at 375px, 390px, 768px, 1280px, and 1440px with no horizontal overflow; local placeholder images load, Quote CTA reaches `/quote`, and mobile Navbar Contact reaches `/#home-contact`.
+  - Actual validation: `npm run typecheck`, `npm run lint`, and `npm run build` all passed.
   - Implemented the finalized UNIQ PRINTERS Certificate archive page from the approved Stitch reference, including the Trust, Documented hero, editorial introduction, four-item archive index, featured and alternating document layouts, pending placeholders, and forest-green quote CTA.
   - Centralized Certificate content in `FRONTEND/src/lib/constants/content.ts` with a strongly typed four-record archive structure and centralized placeholder image registry support in `FRONTEND/src/lib/constants/images.ts`.
   - Added a functional document-viewer state that opens only when a configured document URL or preview image is available. Pending records remain non-clickable placeholders and clearly state that upload is awaited.
