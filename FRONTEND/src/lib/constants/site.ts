@@ -19,7 +19,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   { label: "Services", href: "/services" },
   { label: "Infrastructure", href: "/infrastructure" },
   { label: "Certificate", href: "/certificate" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/#home-contact" },
 ];
 
 export const PRODUCT_CATEGORIES: Category[] = [

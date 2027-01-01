@@ -181,3 +181,45 @@
 ### Remaining Issues / Limitations
 1. **Live browser visual QA pending:** Chrome remote debugging is unavailable (`DevToolsActivePort` missing). Live visual inspection of VTracer SVG edge smoothness, sheen softness, `mix-blend-mode: multiply` against `#F4F0EA`, hydration console output, desktop/mobile layout, refresh vs. client-side navigation, and `prefers-reduced-motion` emulation must be performed in a live browser.
 2. **PNG fallback absent on disk:** `FRONTEND/public/images/brand/uniq-printers-logo.png` is no longer present in the repo (`404`). Only `uniq-printers-logo.svg` exists. If the user wants a raster fallback restored or if the VTracer SVG shows rough edges on live inspection, restore `uniq-printers-logo.png` to `FRONTEND/public/images/brand/`.
+
+---
+
+# 2027-01-01 — Certificate Page & Global Contact Navigation
+
+## Status
+- **Implementation:** Completed
+- **TypeScript:** Passed
+- **ESLint:** Passed
+- **Production build:** Passed
+- **Browser viewport QA:** Passed at 375px, 390px, 768px, 1280px, and 1440px
+
+## Implemented
+- Built the finalized `/certificate` archive using the approved Stitch structure: hero, editorial introduction, numbered archive index, featured company-registration entry, alternating lower archive entries, closing forest-green CTA, and existing shared global layout.
+- Centralized the four archive records in `CertificateArchiveRecord`-typed content in `FRONTEND/src/lib/constants/content.ts`.
+- Added centralized Certificate image registry support in `FRONTEND/src/lib/constants/images.ts`.
+- Added an accessible viewer state that opens only for configured `documentUrl` or `previewImage` values. All current records remain pending and render as non-interactive placeholders.
+- Updated global Navbar and footer Contact links to `/#home-contact`.
+- Added `id="home-contact"` to the shared Footer contact-details container.
+- Added page-scoped Lora, Source Sans 3, and IBM Plex Mono font variables in the shared layout.
+
+## Files Changed
+| Action | File | Reason |
+| :--- | :--- | :--- |
+| Modified | `FRONTEND/src/app/certificate/page.tsx` | Replaced the placeholder route with the finalized Certificate view. |
+| Created | `FRONTEND/src/components/certificate/CertificatePageView.tsx` | Main Certificate page composition, pending placeholders, responsive layouts, and accessible document-viewer implementation. |
+| Modified | `FRONTEND/src/lib/constants/content.ts` | Added centralized Certificate copy and strongly typed archive records. |
+| Modified | `FRONTEND/src/lib/constants/images.ts` | Added Certificate image registry support. |
+| Modified | `FRONTEND/src/lib/constants/site.ts` | Changed global Navbar Contact destination to `/#home-contact`. |
+| Modified | `FRONTEND/src/app/layout.tsx` | Added page-scoped approved typeface variables. |
+| Modified | `FRONTEND/src/components/layout/Footer.tsx` | Added the stable `home-contact` footer target ID. |
+
+## Validation
+| Check | Command | Result |
+| :--- | :--- | :--- |
+| TypeScript | `npm run typecheck` | Passed |
+| ESLint | `npm run lint` | Passed |
+| Production build | `npm run build` | Passed; Next.js generated all 20 static/dynamic routes |
+| Live browser | Playwright via browser tools | Certificate checked at 375px, 390px, 768px, 1280px, and 1440px with zero horizontal overflow. Contact navigation from Certificate, Services, and Infrastructure reached `/#home-contact`. Quote CTA reached `/quote`. Pending entries showed no fake viewer/download controls. |
+
+## Remaining Issues
+- No actual company registration, GST, business documentation, or quality certification files were supplied. The page intentionally remains pending and contains no fabricated documents or credentials.

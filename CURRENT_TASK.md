@@ -6,12 +6,19 @@
 
 **Last Updated:** 2026-12-31
 
-**Status:** Product categories use the reference-inspired gallery, quote form, and order process. The About page now has six scroll-driven chapters.
+**Status:** Certificate archive page and global homepage-footer Contact navigation completed and browser-validated.
 
 ---
 
 ## 1. Active Task Focus
 - **Completed This Task:**
+  - Implemented the finalized UNIQ PRINTERS Certificate archive page from the approved Stitch reference, including the Trust, Documented hero, editorial introduction, four-item archive index, featured and alternating document layouts, pending placeholders, and forest-green quote CTA.
+  - Centralized Certificate content in `FRONTEND/src/lib/constants/content.ts` with a strongly typed four-record archive structure and centralized placeholder image registry support in `FRONTEND/src/lib/constants/images.ts`.
+  - Added a functional document-viewer state that opens only when a configured document URL or preview image is available. Pending records remain non-clickable placeholders and clearly state that upload is awaited.
+  - Changed the shared Navbar and footer navigation data so Contact resolves to `/#home-contact`, while preserving `/contact` and dedicated Services, Infrastructure, Products, and Certificate routes.
+  - Added `id="home-contact"` to the shared homepage Footer contact-details block and page-scoped Lora, Source Sans 3, and IBM Plex Mono font variables.
+  - Verified browser routing and viewport overflow at 375px, 390px, 768px, 1280px, and 1440px; Contact navigation was tested from Certificate, Services, and Infrastructure.
+  - Actual validation: `npm run typecheck`, `npm run lint`, and `npm run build` all passed.
   - Paired the category photo gallery with a preselected quotation form, added a numbered order process, and linked the product information sections from a compact navigation row.
   - Expanded About into Introduction, Our Story, Our Expertise, Our Values, Our Vision, and Contact. Refined the desktop pin, typography reveal, photo masks, scroll-linked parallax, and green transition, with reduced-motion support.
   - Restyled the category details with a cream applications panel, a forest-green characteristics panel with category photography, a customization grid, and a pale green industries band.

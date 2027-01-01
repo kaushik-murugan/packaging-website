@@ -3,6 +3,9 @@ import {
   Red_Hat_Display,
   Radio_Canada_Big,
   Source_Code_Pro,
+  Lora,
+  Source_Sans_3,
+  IBM_Plex_Mono,
 } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/constants/site";
 import { PAGE_TITLES } from "@/lib/constants/content";
@@ -34,6 +37,27 @@ const sourceCodePro = Source_Code_Pro({
   display: "swap",
 });
 
+const lora = Lora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-lora",
+  display: "swap",
+});
+
+const sourceSans3 = Source_Sans_3({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-source-sans-3",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: PAGE_TITLES.home,
@@ -50,7 +74,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${redHatDisplay.variable} ${radioCanadaBig.variable} ${sourceCodePro.variable}`}
+      className={`${redHatDisplay.variable} ${radioCanadaBig.variable} ${sourceCodePro.variable} ${lora.variable} ${sourceSans3.variable} ${ibmPlexMono.variable}`}
     >
       <body className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col overflow-x-clip">
         <LoadingScreen>

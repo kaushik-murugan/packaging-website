@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
+import { CertificatePageView } from "@/components/certificate/CertificatePageView";
 
 export const metadata: Metadata = {
-  title: "Certificate",
+  title: "Corporate Certificate & Credentials Archive",
 };
 
-// Placeholder for Certificate page — design will be added later
 export default function CertificatePage() {
-  return (
-    <section>
-      <h1>Certificate</h1>
-    </section>
-  );
+  return <CertificatePageView />;
 }

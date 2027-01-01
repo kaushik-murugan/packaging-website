@@ -33,3 +33,7 @@ export const PRODUCTS_PAGE_IMAGES = {
   featuredBanner: "/images/products/featured-packaging-banner.jpg",
   customPackagingStudio: "/images/products/custom-packaging-studio.jpg",
 } as const;
+
+export const CERTIFICATE_IMAGES = {
+  archivePlaceholder: null,
+} as const;

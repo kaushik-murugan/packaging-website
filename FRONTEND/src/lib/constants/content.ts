@@ -397,3 +397,126 @@ export const FOOTER_CONTENT = {
   gstinLabel: "GSTIN",
   copyrightSuffix: "All rights reserved.",
 } as const;
+
+export type CertificateAvailability = "pending" | "available";
+
+export interface CertificateArchiveMetadata {
+  category: string;
+  issueDate: string;
+  status: string;
+}
+
+export interface CertificateArchiveRecord {
+  id: "01" | "02" | "03" | "04";
+  index: string;
+  title: string;
+  category: string;
+  description: string;
+  metadata: CertificateArchiveMetadata;
+  status: "PENDING" | "AWAITING DOCUMENT UPLOAD";
+  availability: CertificateAvailability;
+  previewImage?: string;
+  documentUrl?: string;
+  previewLabel: "Blank Paper Placeholder" | "Blank Paper";
+  previewDetail: string;
+  previewIcon: "document" | "article" | "folder" | "quality";
+}
+
+export const CERTIFICATE_PAGE_CONTENT = {
+  hero: {
+    eyebrow: "OUR CREDENTIALS",
+    label: "UNIQ PRINTERS / CORPORATE DOCUMENTATION",
+    title: "Trust, Documented.",
+    description:
+      "A closer look at the company credentials and official documentation that form the foundation of our business.",
+  },
+  introduction: {
+    eyebrow: "TRANSPARENCY & ACCOUNTABILITY",
+    title: "The Foundation Behind Our Work",
+    description:
+      "We believe that transparent business practices and proper documentation are essential to lasting partnerships. This archive will bring together our official company records and credentials for customers and business partners.",
+  },
+  closingCta: {
+    eyebrow: "CORPORATE ENQUIRIES",
+    title: "Building Partnerships on Trust.",
+    description:
+      "Have a business enquiry or need more information about our company? Our team is ready to assist.",
+    label: "Get a Quote",
+    href: "/quote",
+  },
+  records: [
+    {
+      id: "01",
+      index: "01",
+      title: "Company Registration",
+      category: "CORPORATE ENTITY",
+      description:
+        "Placeholder for the official company registration record. The verified document will be displayed here once supplied and approved.",
+      metadata: {
+        category: "Statutory Incorporation",
+        issueDate: "Provisional",
+        status: "AWAITING DOCUMENT UPLOAD",
+      },
+      status: "PENDING",
+      availability: "pending",
+      previewLabel: "Blank Paper Placeholder",
+      previewDetail:
+        "Official registration document will be displayed here once uploaded.",
+      previewIcon: "document",
+    },
+    {
+      id: "02",
+      index: "02",
+      title: "GST Registration",
+      category: "TAX & COMPLIANCE",
+      description:
+        "Placeholder for the company's GST registration document, which will be added once the official record is supplied and verified.",
+      metadata: {
+        category: "Tax Compliance",
+        issueDate: "Provisional",
+        status: "AWAITING DOCUMENT UPLOAD",
+      },
+      status: "PENDING",
+      availability: "pending",
+      previewLabel: "Blank Paper",
+      previewDetail: "GST registration document pending official upload.",
+      previewIcon: "article",
+    },
+    {
+      id: "03",
+      index: "03",
+      title: "Business Documentation",
+      category: "OPERATIONAL RECORD",
+      description:
+        "This archive entry is reserved for relevant business and commercial documentation once the verified records are supplied.",
+      metadata: {
+        category: "Business Operations",
+        issueDate: "Provisional",
+        status: "AWAITING DOCUMENT UPLOAD",
+      },
+      status: "PENDING",
+      availability: "pending",
+      previewLabel: "Blank Paper",
+      previewDetail: "Business documentation pending official upload.",
+      previewIcon: "folder",
+    },
+    {
+      id: "04",
+      index: "04",
+      title: "Quality Certification",
+      category: "STANDARDS ARCHIVE",
+      description:
+        "This archive entry is reserved for future quality management and material compliance documentation once the relevant documents are supplied and verified.",
+      metadata: {
+        category: "Quality Documentation",
+        issueDate: "Provisional",
+        status: "AWAITING DOCUMENT UPLOAD",
+      },
+      status: "PENDING",
+      availability: "pending",
+      previewLabel: "Blank Paper",
+      previewDetail: "Quality certification documentation pending official upload.",
+      previewIcon: "quality",
+    },
+  ] satisfies CertificateArchiveRecord[],
+} as const;

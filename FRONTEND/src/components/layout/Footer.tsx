@@ -10,7 +10,10 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-light-surface-container-low border-t border-light-outline-variant/60 text-light-on-surface">
+    <footer
+      id="home-contact"
+      className="scroll-mt-28 bg-light-surface-container-low border-t border-light-outline-variant/60 text-light-on-surface"
+    >
       <div className="max-w-7xl mx-auto grid grid-cols-2 gap-x-5 gap-y-7 px-4 py-9 sm:gap-10 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-8">
         {/* Brand Column */}
         <div className="col-span-2 flex flex-col items-center gap-3 border-b border-light-outline-variant/50 pb-6 text-center sm:col-span-1 sm:items-start sm:gap-4 sm:border-0 sm:pb-0 sm:text-left lg:col-span-4">
